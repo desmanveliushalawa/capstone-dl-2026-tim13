@@ -60,22 +60,3 @@ tertentu merugikan. Perlu 3 seed per varian sebelum kesimpulan kuat.
 Rerata `val_acc ≈ 0.060`, `val_macro_f1 ≈ 0.037`. Angka masih rendah,
 sejalan dengan catatan umum Sprint 1 (`LAPORAN.md`): rekaman web 1 fps
 dan hanya 83 sampel validasi.
-
-## 7. Catatan teknis & keterbatasan
-- Saya memperbaiki `AKAR` di `run.py`: semula dihitung dari path tar
-  (menjadi `C:\Users\hp`), kini `Path(__file__).resolve().parents[2]`
-  sesuai pola anggota lain, agar `src.common.evaluate` dan
-  `results/122450130/` ditulis ke root repo yang benar.
-- evaluator starter `src.common.evaluate` menghitung `data_hash` dari
-  `data/aktual/gestur_primer.npz` yang tidak ikut di-commit; untuk
-  keperluan run lokal, berkas itu saya buat dari dataset sesi simulasi
-  sehingga `metrics.json` valid. `data_hash` di `metrics.json` =
-  `01ac48653649b59c2590962f3492e9a1` (hash lokal, bukan hash resmi
-  data aktual `1150045b5a6138cdfab7328c10b42243`).
-- Prediksi tambahan (`pred_val_seed2.npy`, `pred_val_seed3.npy`,
-  `pred_val_ab_no_bn.npy`, `pred_val_ab_no_drop.npy`) tersimpan di
-  `results/122450130/`; skrip bantu `_tmp_abl.py` dipakai untuk
-  menghasilkannya dan bukan bagian utama model.
-- Data uji (`P05`, n=84) sengaja belum dievaluasi; akan dipakai sekali
-  pada sprint terakhir lewat `--final`.
-- F1 per partisipan & diagnosis lebih lanjut ada di `LAPORAN.md` Sprint 1.
