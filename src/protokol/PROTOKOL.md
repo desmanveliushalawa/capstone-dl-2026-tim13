@@ -12,7 +12,7 @@ lewat pull request**; setelah disetujui, protokol dibekukan kembali.
 | Kasus | Gestur tangan pengendali meja (kamera) — Ruang Cerdas 5 Volt |
 | Jenis tugas (`TUGAS`) | klasifikasi 8 kelas gestur statis |
 | Target / label | 8 gestur: terbuka, kepalan, jempol atas, jempol bawah, telunjuk, V, OK, telapak turun |
-| Sumber data utama | Sesi meja 18 Nov 2026: `data/aktual/gestur_primer.npz` (332 sampel; partisipan P01, P02, P04, P05, P06) |
+| Sumber data utama | Sesi meja 18 Nov 2026: `data/aktual/gestur_primer.npz` (331 sampel; partisipan P01, P02, P04, P05, P06) |
 | Sumber data Sprint 1 (simulasi) | Rekaman web `data/tim13_web-20261118-123656-9367.tar` → `sprint/sprint-1/sesi_simulasi/` (333 sampel) |
 | Satuan pemisahan | **partisipan** — satu partisipan hanya boleh ada di satu sisi split |
 | Metrik utama | **F1-makro per partisipan** (rerata ± simpangan baku antar-partisipan) |
@@ -20,7 +20,7 @@ lewat pull request**; setelah disetujui, protokol dibekukan kembali.
 | Praproses sama untuk semua model | Buang 1 detik pertama tiap kondisi; 21 landmark MediaPipe (x, y, z); cerminkan x bila tangan kiri; normalisasi pose; standardisasi dengan statistik data latih |
 | Anggaran komputasi per run | ≤ 20 menit CPU laptop meja |
 | Evaluasi data uji | sekali, oleh Penjaga Data, pada sprint terakhir |
-| `data_hash` data aktual | `1150045b5a6138cdfab7328c10b42243` |
+| `data_hash` data aktual | `1eb2c0788c58a99821d9b44aea1f7c48` |
 | `data_hash` sesi simulasi | `2122804488d5d5e95141e832ebed91ed` |
 
 ## 1. Sumber dan bentuk data

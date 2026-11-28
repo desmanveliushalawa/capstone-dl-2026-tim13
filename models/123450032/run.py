@@ -89,6 +89,11 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
         assert logit_val.shape == (len(Xva), N_KELAS), logit_val.shape
         pred_val = logit_val.argmax(1).numpy()
         pred_test = m(torch.from_numpy(Xte)).argmax(1).numpy() if final and Xte is not None else None
+    print(
+        f"[{NIM}|{JALUR}] sumber={data.sumber_aktif()} | "
+        f"input_train={tuple(Xtr.shape)} | input_val={tuple(Xva.shape)} | "
+        f"output={tuple(logit_val.shape)} | pred_val={pred_val.shape}"
+    )
     return pred_val, pred_test
 
 

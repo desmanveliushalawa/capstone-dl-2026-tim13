@@ -17,9 +17,11 @@
 |---|---|---|---|---|---|---|---|---|
 | Baseline Starter | — | — | 0.1 (SGD) | 128 | 0.0875 | 0.0760 | ~0s | Regresi Logistik Dosen |
 | Dummy Linear | — | — | 0.01 (SGD) | 128 | 0.1500 | 0.1407 | 3.7s | Model satu lapis |
-| **AE Dasar (Sprint 1)** | **16** | **0.005** | **0.002** | **32** | **0.1375** | **0.1223** | **6.7s** | **Arsitektur AE resmi Sprint 1** |
+| **AE Dasar (Sprint 0 Sampel)** | **16** | **0.005** | **0.002** | **32** | **0.1375** | **0.1223** | **6.7s** | **Dataset sampel Sprint 0 (`n_val=80`)** |
+| **AE Dasar (Sprint 1 Simulasi)** | **16** | **0.005** | **0.002** | **32** | **0.1084** | **0.0984** | **0.5s** | **Sesi simulasi (`n_val=83`, `P04`)** |
+| **AE Dasar (Sprint 1 Primer)** | **16** | **0.005** | **0.002** | **32** | **0.4242** | **0.4282** | **0.6s** | **Data primer 18 Nov (`n_val=33`, seed 1)** |
 
-*(Pencarian komprehensif dimensi laten [8, 16, 32] dan learning rate akan difinalkan di Sprint 2 setelah data primer meja uji 10 Nov masuk).*
+*(Pencarian komprehensif dimensi laten [8, 16, 32] dan learning rate akan difinalkan di Sprint 2).*
 
 ## Rencana Ablation (Sprint 2)
 1. **Ablation 1 (Pre-training Rekonstruksi):**
@@ -30,5 +32,6 @@
    * *Varian B:* Tanpa bottleneck (langsung 63 dimensi ke classifier).
 
 ## Hasil 3 Seed Konfigurasi Akhir (Target Sprint 2)
-*(Akan dieksekusi 3 seed pada Sprint 2 setelah penyempurnaan data primer).*
-* Seed 1: `val_acc = 0.1375`, `val_macro_f1 = 0.122253` (Sprint 1 milestone)
+*(Tiga seed lengkap dan ablation akan dieksekusi pada Sprint 2).*
+* Seed 1 (`simulasi`, `P01-P03` latih / `P04` val, `n_val=83`): `val_acc = 0.108434`, `val_macro_f1 = 0.098407`
+* Seed 1 (`aktual` data primer meja `data/aktual/gestur_primer.npz`, `n_val=33`, `data_hash = 1eb2c0788c58a99821d9b44aea1f7c48`): `val_acc = 0.424242`, `val_macro_f1 = 0.428182`

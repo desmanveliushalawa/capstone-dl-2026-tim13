@@ -39,16 +39,25 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     # 2. Muat data melalui protokol tim
     Xtr, ytr, Xva, _, Xte, _ = data.muat()
 
+    # Standarisasi per koordinat memakai statistik data latih saja (sesuai PROTOKOL.md)
+    Xtr_np = np.asarray(Xtr, dtype=np.float32)
+    Xva_np = np.asarray(Xva, dtype=np.float32)
+    mu = Xtr_np.mean(axis=0, keepdims=True)
+    sd = np.where(Xtr_np.std(axis=0, keepdims=True) < 1e-6, 1.0, Xtr_np.std(axis=0, keepdims=True))
+    Xtr_np = (Xtr_np - mu) / sd
+    Xva_np = (Xva_np - mu) / sd
+    Xte_np = (np.asarray(Xte, dtype=np.float32) - mu) / sd if Xte is not None else None
+
     # Input X: [N, 21, 3] -> Sekuens panjang 21 titik, tiap titik memiliki 3 fitur koordinat (x, y, z)
     def ke_tensor(arr: np.ndarray | None) -> torch.Tensor | None:
         if arr is None:
             return None
-        return torch.tensor(np.asarray(arr, dtype=np.float32))
+        return torch.tensor(arr, dtype=torch.float32)
 
-    X_train = ke_tensor(Xtr)
+    X_train = ke_tensor(Xtr_np)
     y_train = torch.tensor(np.asarray(ytr), dtype=torch.long)
-    X_val = ke_tensor(Xva)
-    X_test = ke_tensor(Xte) if final and Xte is not None else None
+    X_val = ke_tensor(Xva_np)
+    X_test = ke_tensor(Xte_np) if final and Xte_np is not None else None
 
     # 3. Arsitektur Model: Bidirectional LSTM
     class BiLSTMGesture(nn.Module):
@@ -102,11 +111,17 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     # 6. Evaluasi / Prediksi
     model.eval()
     with torch.no_grad():
-        pred_val = model(X_val).argmax(dim=1).numpy()
+        logits_val = model(X_val)
+        pred_val = logits_val.argmax(dim=1).numpy()
         pred_test = None
         if final and X_test is not None:
             pred_test = model(X_test).argmax(dim=1).numpy()
 
+    print(
+        f"[{NIM}|{JALUR}] sumber={data.sumber_aktif()} | "
+        f"input_train={tuple(X_train.shape)} | input_val={tuple(X_val.shape)} | "
+        f"output={tuple(logits_val.shape)} | pred_val={pred_val.shape}"
+    )
     return pred_val, pred_test
 
 
