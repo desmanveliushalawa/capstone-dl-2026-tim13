@@ -1,37 +1,37 @@
 {
   "model": "trf",
   "seed": 1,
-  "data_hash": "1150045b5a6138cdfab7328c10b42243",
+  "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
   "n_val": 33,
   "overall": {
-    "val_acc": 0.333333,
-    "val_macro_f1": 0.259615
+    "val_acc": 0.272727,
+    "val_macro_f1": 0.277679
   },
   "per_partisipan": {
     "P01": {
-      "n": 7,
-      "acc": 0.571429,
-      "macro_f1": 0.32
+      "n": 4,
+      "acc": 0.75,
+      "macro_f1": 0.666667
     },
     "P02": {
-      "n": 11,
+      "n": 14,
+      "acc": 0.285714,
+      "macro_f1": 0.232143
+    },
+    "P04": {
+      "n": 4,
       "acc": 0.0,
       "macro_f1": 0.0
     },
-    "P04": {
-      "n": 3,
-      "acc": 0.333333,
-      "macro_f1": 0.25
-    },
     "P05": {
       "n": 7,
-      "acc": 0.285714,
-      "macro_f1": 0.194444
+      "acc": 0.0,
+      "macro_f1": 0.0
     },
     "P06": {
-      "n": 5,
-      "acc": 0.8,
-      "macro_f1": 0.733333
+      "n": 4,
+      "acc": 0.5,
+      "macro_f1": 0.4
     }
   },
   "partisipan_tersedia": [
@@ -51,32 +51,32 @@
     "n_estimators": 100,
     "n_features": 93,
     "overall": {
-      "val_acc": 0.454545,
-      "val_macro_f1": 0.400568
+      "val_acc": 0.424242,
+      "val_macro_f1": 0.346861
     },
     "per_partisipan": {
       "P01": {
-        "n": 7,
-        "acc": 0.714286,
-        "macro_f1": 0.493333
+        "n": 4,
+        "acc": 0.75,
+        "macro_f1": 0.6
       },
       "P02": {
-        "n": 11,
-        "acc": 0.090909,
-        "macro_f1": 0.142857
+        "n": 14,
+        "acc": 0.428571,
+        "macro_f1": 0.260417
       },
       "P04": {
-        "n": 3,
-        "acc": 0.666667,
-        "macro_f1": 0.5
+        "n": 4,
+        "acc": 0.25,
+        "macro_f1": 0.2
       },
       "P05": {
         "n": 7,
-        "acc": 0.285714,
-        "macro_f1": 0.222222
+        "acc": 0.0,
+        "macro_f1": 0.0
       },
       "P06": {
-        "n": 5,
+        "n": 4,
         "acc": 1.0,
         "macro_f1": 1.0
       }

@@ -38,15 +38,24 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
     # 2. Muat data melalui protokol resmi tim yang dibekukan
     Xtr, ytr, Xva, _, Xte, _ = data.muat()
 
+    # Standarisasi per koordinat memakai statistik data latih saja (sesuai PROTOKOL.md)
+    Xtr_np = np.asarray(Xtr, dtype=np.float32)
+    Xva_np = np.asarray(Xva, dtype=np.float32)
+    mu = Xtr_np.mean(axis=0, keepdims=True)
+    sd = np.where(Xtr_np.std(axis=0, keepdims=True) < 1e-6, 1.0, Xtr_np.std(axis=0, keepdims=True))
+    Xtr_np = (Xtr_np - mu) / sd
+    Xva_np = (Xva_np - mu) / sd
+    Xte_np = (np.asarray(Xte, dtype=np.float32) - mu) / sd if Xte is not None else None
+
     def ke_tensor(arr: np.ndarray | None) -> torch.Tensor | None:
         if arr is None:
             return None
-        return torch.tensor(np.asarray(arr, dtype=np.float32)).reshape(len(arr), -1)
+        return torch.tensor(arr, dtype=torch.float32).reshape(len(arr), -1)
 
-    X_train = ke_tensor(Xtr)
+    X_train = ke_tensor(Xtr_np)
     y_train = torch.tensor(np.asarray(ytr), dtype=torch.long)
-    X_val = ke_tensor(Xva)
-    X_test = ke_tensor(Xte) if final and Xte is not None else None
+    X_val = ke_tensor(Xva_np)
+    X_test = ke_tensor(Xte_np) if final and Xte_np is not None else None
 
     in_dim = X_train.shape[1]  # 21 titik x 3 koordinat = 63 fitur
     num_classes = 8            # 8 gestur tangan statis
@@ -137,6 +146,11 @@ def latih_dan_prediksi(seed: int, final: bool) -> tuple[np.ndarray, np.ndarray |
             _, _, logits_te = model(X_test)
             pred_test = logits_te.argmax(dim=1).numpy()
 
+    print(
+        f"[{NIM}|{JALUR}] sumber={data.sumber_aktif()} | "
+        f"input_train={tuple(X_train.shape)} | input_val={tuple(X_val.shape)} | "
+        f"output={tuple(logits_val.shape)} | pred_val={pred_val.shape}"
+    )
     return pred_val, pred_test
 
 

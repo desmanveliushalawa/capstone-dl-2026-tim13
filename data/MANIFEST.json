@@ -1,7 +1,8 @@
 {
   "sumber": "Rekaman meja uji Tim 13, 18 November 2026 (data/aktual)",
   "berkas": ["data/aktual/gestur_primer.npz"],
-  "catatan": "Dataset primer: 332 sampel landmark MediaPipe (21 titik xyz) dari 658 frame kandidat (buang 1 detik pertama), 8 gestur. Partisipan terpakai P01, P02, P04, P05, P06; P03/P07 frame kamera hitam dan P08 tidak terekam.",
+  "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+  "catatan": "Dataset primer: 331 sampel landmark MediaPipe (21 titik xyz) dari 658 frame kandidat (buang 1 detik pertama), 8 gestur. Partisipan terpakai P01, P02, P04, P05, P06; P03/P07 frame kamera hitam dan P08 tidak terekam.",
   "sesi_simulasi": {
     "sumber_tar": "data/tim13_web-20261118-123656-9367.tar",
     "berkas": [
