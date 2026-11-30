@@ -1,0 +1,72 @@
+{
+  "tiket": "#4 - Pemotong jendela dan PROTOKOL.md dari data simulasi",
+  "pemilik": "Bastian Heskia Silaban (122450130)",
+  "tanggal_verifikasi": "2026-11-30",
+  "folder_sesi": "models/122450130/hasil_pemotong/sesi_simulasi",
+  "hash_dataset": "2122804488d5d5e95141e832ebed91ed",
+  "n_sampel": 333,
+  "peserta": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05"
+  ],
+  "split_beku": {
+    "latih": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "validasi": [
+      "P04"
+    ],
+    "uji": [
+      "P05"
+    ]
+  },
+  "sampel_per_peserta": {
+    "P01": 45,
+    "P02": 39,
+    "P03": 82,
+    "P04": 83,
+    "P05": 84
+  },
+  "kondisi_terisi": 193,
+  "kondisi_total": 240,
+  "n_butir_pemeriksaan": 82,
+  "n_gagal": 0,
+  "lulus": true,
+  "shapes_muat": {
+    "X_train": [
+      166,
+      21,
+      3
+    ],
+    "X_val": [
+      83,
+      21,
+      3
+    ],
+    "X_test": [
+      84,
+      21,
+      3
+    ],
+    "kelas": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "perintah": [
+    "python models/122450130/meja.py --simulasi periksa",
+    "python models/122450130/meja.py --simulasi ringkas",
+    "python -c \"from src.protokol import data; data.muat()\""
+  ]
+}

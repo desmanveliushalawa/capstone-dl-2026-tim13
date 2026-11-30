@@ -79,6 +79,7 @@ def cari_kondisi(t: float, kondisi: list[dict]) -> dict | None:
 
 
 def main() -> None:
+    import cv2
     import mediapipe as mp
 
     vision = mp.tasks.vision
@@ -113,22 +114,20 @@ def main() -> None:
     hilang = Counter()
     t0 = time.time()
 
-    with vision.HandLandmarker.create_from_options(opsi) as landmarker:
+    def _proses_daftar(detektor_fn):
         for i, (nama, t, r) in enumerate(kandidat, 1):
             path = FOLDER_KAMERA / nama
             if not path.exists():
                 hilang["berkas_tidak_ada"] += 1
                 continue
-            hasil = landmarker.detect(mp.Image.create_from_file(str(path)))
-            if not hasil.hand_landmarks:
+            hasil = detektor_fn(path)
+            if hasil is None:
                 hilang[f"{r['partisipan']}|{r['gestur']}"] += 1
                 continue
-            lm = hasil.hand_landmarks[0]
-            if len(lm) != 21:
+            koord, sisi = hasil
+            if len(koord) != 21:
                 hilang["landmark_bukan_21"] += 1
                 continue
-            koord = np.array([[p.x, p.y, p.z] for p in lm], dtype=np.float32)
-            sisi = hasil.handedness[0][0].category_name if hasil.handedness else "?"
             if sisi == "Left":
                 koord[:, 0] = 1.0 - koord[:, 0]
             X.append(koord)
@@ -142,6 +141,38 @@ def main() -> None:
             t_host.append(t)
             if i % 50 == 0:
                 print(f"  {i}/{len(kandidat)} frame, {len(X)} terdeteksi, {time.time() - t0:.1f}s")
+
+    try:
+        with vision.HandLandmarker.create_from_options(opsi) as landmarker:
+            def _det_tasks(path: Path):
+                res = landmarker.detect(mp.Image.create_from_file(str(path)))
+                if not res.hand_landmarks:
+                    return None
+                koord = np.array([[p.x, p.y, p.z] for p in res.hand_landmarks[0]], dtype=np.float32)
+                sisi = res.handedness[0][0].category_name if res.handedness else "?"
+                return koord, sisi
+
+            _proses_daftar(_det_tasks)
+    except (TypeError, RuntimeError):
+        print("Tasks API tidak kompatibel dengan versi protobuf; beralih ke MediaPipe Solutions API.")
+        with mp.solutions.hands.Hands(
+            static_image_mode=True,
+            max_num_hands=1,
+            min_detection_confidence=0.3,
+        ) as hands:
+            def _det_solutions(path: Path):
+                img = cv2.imread(str(path))
+                if img is None:
+                    return None
+                res = hands.process(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+                if not res.multi_hand_landmarks:
+                    return None
+                lm = res.multi_hand_landmarks[0].landmark
+                koord = np.array([[p.x, p.y, p.z] for p in lm], dtype=np.float32)
+                sisi = res.multi_handedness[0].classification[0].label if res.multi_handedness else "?"
+                return koord, sisi
+
+            _proses_daftar(_det_solutions)
 
     if not X:
         raise SystemExit("Tidak ada tangan terdeteksi.")

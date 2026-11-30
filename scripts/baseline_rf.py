@@ -118,12 +118,12 @@ def main() -> None:
 
     print("=" * 65)
     print(" BASELINE PEMBANDING NON-DL: RANDOM FOREST + SUDUT SENDI")
-    print(f" Kasus: Ruang Cerdas 5 Volt (Tim 13) | Seed: {args.seed}")
+    print(f" Kasus: Ruang Cerdas 5 Volt (Tim 13) | Seed: {args.seed} | Sumber: {data.sumber_aktif()}")
     print("=" * 65)
 
     # 1. Muat Data Resmi Tim
     Xtr, ytr, Xva, yva, _, _ = data.muat()
-    print(f"Data latih: {Xtr.shape[0]} sampel | Data validasi: {Xva.shape[0]} sampel")
+    print(f"Data latih: {Xtr.shape} | Data validasi: {Xva.shape}")
 
     # 2. Rekayasa Fitur Geometri Tangan
     t0 = time.time()
@@ -165,26 +165,38 @@ def main() -> None:
     print(f" Durasi Pelatihan                : {durasi_train:.2f} detik")
     print("-" * 40)
 
-    # Simpan Prediksi dan Metrik
+    # Simpan Prediksi dan Metrik (gunakan src.common.evaluate bila berkas MANIFEST ada)
     out = AKAR / "results" / "baseline_rf"
     out.mkdir(parents=True, exist_ok=True)
     np.save(out / "pred_val.npy", p_val)
 
+    from src.common import manifest, split
+    from src.protokol import sesi
+
+    try:
+        hash_aktif = manifest.data_hash(f"split:{split.SEED_SPLIT}".encode())
+    except FileNotFoundError:
+        hash_aktif = sesi.hash_dataset() if data.sumber_aktif() == "simulasi" else "belum_tersedia"
+
     metrik_json = {
         "metrik": {
-            "val_acc": round(acc, 4),
+            "val_acc": round(acc, 6),
             "val_macro_f1": round(macro_f1, 6),
         },
         "seed": args.seed,
+        "data_hash": hash_aktif,
+        "sumber": data.sumber_aktif(),
         "model": "random_forest_joint_angles",
+        "n_val": int(len(yva)),
+        "n_test": 0,
         "n_estimators": args.estimators,
-        "n_features": Ftr.shape[1],
+        "n_features": int(Ftr.shape[1]),
         "durasi_detik": round(durasi_total, 2),
         "perangkat": "cpu laptop",
         "catatan": "Baseline pembanding non-DL statistik sudut sendi + jarak pose",
     }
     (out / "metrics.json").write_text(json.dumps(metrik_json, indent=2), encoding="utf-8")
-    print(f"-> Hasil tersimpan di: {out.relative_to(AKAR)}/metrics.json")
+    print(f"-> Hasil tersimpan di: {out.relative_to(AKAR)}/metrics.json (data_hash={hash_aktif})")
 
     # Tampilkan Confusion Matrix
     print("\nMatriks Kebingungan (Confusion Matrix 8 Kelas):")

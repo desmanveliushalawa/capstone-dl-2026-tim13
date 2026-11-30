@@ -1,0 +1,32 @@
+{
+  "berkas": "data/aktual/gestur_primer.npz",
+  "ukuran_byte": 76683,
+  "sha256": "420d89940149b79193f4a56e5dc5460c37ab50c0a77d8ca2ebc366d357094e33",
+  "sha256_32": "420d89940149b79193f4a56e5dc5460c",
+  "data_hash_manifest": "1eb2c0788c58a99821d9b44aea1f7c48",
+  "hash_cocok_manifest": false,
+  "kunci_npz": [
+    "X",
+    "y",
+    "partisipan"
+  ],
+  "n_sampel": 333,
+  "bentuk_X": [
+    333,
+    21,
+    3
+  ],
+  "jumlah_nan": 0,
+  "partisipan": {
+    "P01": 45,
+    "P02": 39,
+    "P03": 82,
+    "P04": 83,
+    "P05": 84
+  },
+  "catatan_manifest": "Dataset primer: 331 sampel landmark MediaPipe (21 titik xyz) dari 658 frame kandidat (buang 1 detik pertama), 8 gestur. Partisipan terpakai P01, P02, P04, P05, P06; P03/P07 frame kamera hitam dan P08 tidak terekam.",
+  "identik_dengan_sesi_simulasi_X": true,
+  "identik_dengan_sesi_simulasi_y": true,
+  "n_sampel_simulasi": 333,
+  "kesimpulan": "Berkas data/aktual/gestur_primer.npz di ruang kerja ini berisi 333 sampel dengan kode P01-P05 dan isi X/y identik dengan dataset sesi simulasi. MANIFEST.json merujuk dataset primer 331 sampel (P01, P02, P04, P05, P06) dengan hash 1eb2c0788c58a99821d9b44aea1f7c48, sehingga hash berkas ini TIDAK cocok. Angka target 0.363636 / 0.299523 dihitung pada berkas primer asli yang tidak ada di ruang kerja ini."
+}
