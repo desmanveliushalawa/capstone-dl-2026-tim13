@@ -1,0 +1,42 @@
+{
+  "uji": "regenerasi penuh dari tar (jalankan) tanpa cache landmark",
+  "perintah": "python models/122450130/meja.py --simulasi jalankan sprint/rencana/t13-gestur-kamera.yaml --keluaran <folder-sementara> --model models/122450130/models_mediapipe/hand_landmarker.task --tanpa-cache",
+  "catatan": "Ekstraksi MediaPipe diulang dari 1.049 frame terlihat; dataset hasil regenerasi byte-identik dengan sesi simpanan.",
+  "hash_dataset": "2122804488d5d5e95141e832ebed91ed",
+  "hash_sesi_json": "2122804488d5d5e95141e832ebed91ed",
+  "sama_dengan_sesi_simpanan": true,
+  "n_sampel": 333,
+  "sampel_per_peserta": {
+    "P01": 45,
+    "P02": 39,
+    "P03": 82,
+    "P04": 83,
+    "P05": 84
+  },
+  "kondisi_terisi": 193,
+  "kondisi_total": 240,
+  "batas": [
+    0,
+    240,
+    440,
+    633,
+    847,
+    1049
+  ],
+  "split_beku": {
+    "latih": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "validasi": [
+      "P04"
+    ],
+    "uji": [
+      "P05"
+    ]
+  },
+  "n_butir_pemeriksaan": 82,
+  "n_gagal": 0,
+  "lulus": true
+}
