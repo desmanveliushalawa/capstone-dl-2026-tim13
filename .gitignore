@@ -1,5 +1,6 @@
 # dataset kasus tim tidak di-commit; hanya manifesnya
 data/*
+!data/simulasi
 !data/MANIFEST.json
 *.pt
 *.pth

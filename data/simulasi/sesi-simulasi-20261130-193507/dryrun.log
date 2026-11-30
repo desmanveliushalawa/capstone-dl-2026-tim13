@@ -1,0 +1,16 @@
+LATIHAN KERING TANPA MEJA - TIM 13
+waktu: 2026-11-30T19:35:07
+slot: Kamis, 12 November 2026, 11.00 - 12.00 WIB
+lokasi: Laboratorium Ruang Cerdas 5 Volt / Ruang Prodi 1
+
+[LULUS] jumlah total: 384 kondisi
+[LULUS] setiap partisipan 48 kondisi: P01=48, P02=48, P03=48, P04=48, P05=48, P06=48, P07=48, P08=48
+[LULUS] setiap gestur 48 kondisi: Tangan terbuka=48, Kepalan=48, Jempol ke atas=48, Jempol ke bawah=48, Telunjuk ke atas=48, Dua jari (V)=48, Tanda OK=48, Telapak menghadap kamera lalu turun=48
+[LULUS] taraf lampu seimbang: PWM 128=192, PWM 255=192
+[LULUS] ulangan seimbang: ulangan 1=128, ulangan 2=128, ulangan 3=128
+[LULUS] tidak ada kondisi duplikat: 384 unik
+[LULUS] jeda antar kondisi >= 0.5 detik: target 0.5 detik
+[LULUS] durasi gestur 3 detik: target 3.0 detik
+[LULUS] tanpa kamera/ESP32/lampu: latihan kering hanya memakai urutan CSV dan timer
+
+LATIHAN KERING: LULUS

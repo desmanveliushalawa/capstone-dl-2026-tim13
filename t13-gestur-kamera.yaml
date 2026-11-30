@@ -8,7 +8,7 @@ metadata:
   tim: 13
   kasus: "Gestur tangan pengendali meja (kamera) — Ruang Cerdas 5 Volt"
   slot_jadwal: "Kamis, 12 November 2026, 11.00 - 12.00 WIB"
-  lokasi: "Laboratorium Ruang Cerdas 5 Volt / Ruang Prodi 1"
+  lokasi: "Laboratorium Ruang Cerdas 5 Volt / Ruang Prodi"
   pengelola_meja: "Pak Ardika Satria"
   struktur_tim:
     koordinator: "Desman Velius Halawa (123450114) — Autoencoder (AE)"
