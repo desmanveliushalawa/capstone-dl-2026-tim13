@@ -239,7 +239,7 @@ python meja.py --simulasi jalankan ../rencana/t13-gestur-kamera.yaml
 - Lokasi: {protokol['lokasi']}
 - Pengelola meja: {protokol['pengelola']}
 - Total kondisi: **{jumlah} kondisi**
-- Status latihan kering: lihat `latihan_kering.log`
+- Status latihan kering: lihat `dryrun.log`
 
 ## Isi folder
 
@@ -247,18 +247,15 @@ python meja.py --simulasi jalankan ../rencana/t13-gestur-kamera.yaml
 |---|---|
 | `label.csv` | 384 kondisi simulasi (partisipan, gestur, lampu, ulangan, waktu) |
 | `ringkasan_sesi.json` | Rekap peserta, gestur, lampu, dan hash rencana |
-| `latihan_kering.log` | Bukti latihan kering tanpa meja |
+| `dryrun.log` | Bukti latihan kering tanpa meja |
 | `bahan_slot/` | Bahan yang dibawa ke meja uji |
 
 ## Cara memakai
 
-1. Buka `bahan_slot/CHECKLIST_BAHAN_SLOT.md` dan centang bahan yang sudah siap.
-2. Cetak `bahan_slot/KARTU_GESTUR.md` dan `bahan_slot/LEMBAR_SESI.md`.
-3. Lakukan `bahan_slot/PANDUAN_LATIHAN_KERING.md` sebelum masuk slot.
-4. Bagikan folder ini ke Penjaga Data (Bastian Heskia Silaban, 122450130).
+1. Cetak `bahan_slot/GESTUR.md` dan `bahan_slot/LEMBAR_SESI.md`.
+2. Lakukan `bahan_slot/PANDUAN_DRYRUN.md` sebelum masuk ke pengambilan data asli.
 
-> Data di folder ini adalah simulasi. Jangan dipakai sebagai data hasil
-> eksperimen; gunakan hanya untuk gladi dan kesiapan slot.
+> Folder ini berisi data simulasi. Jangan dipakai sebagai data hasil eksperimen; gunakan hanya untuk gladi dan kesiapan slot.
 """
     path.write_text(teks, encoding="utf-8")
 
@@ -341,57 +338,17 @@ def tulis_lembar(path: Path, protokol: dict) -> None:
     path.write_text("\n".join(bagian), encoding="utf-8")
 
 
-def tulis_checklist(path: Path) -> None:
-    teks = """# Checklist Bahan Slot - Tim 13
-
-Centang sebelum berangkat ke meja uji.
-
-## Perangkat
-- [ ] Laptop perekam + charger
-- [ ] Kamera USB 640x480 + kabel
-- [ ] ESP32 + sensor meja + kabel USB
-- [ ] Lampu meja 5V + driver PWM
-- [ ] Timer/stopwatch (atau ponsel)
-- [ ] Kain background/netral
-
-## Bahan cetak
-- [ ] 8 kartu gestur (`KARTU_GESTUR.md`)
-- [ ] Lembar sesi (`LEMBAR_SESI.md`)
-- [ ] Checklist ini
-- [ ] Panduan latihan kering (`PANDUAN_LATIHAN_KERING.md`)
-- [ ] Alat tulis + papan jalan
-
-## Berkas
-- [ ] `label.csv` (384 kondisi)
-- [ ] `ringkasan_sesi.json`
-- [ ] `latihan_kering.log` sudah LULUS
-- [ ] Rencana YAML `t13-gestur-kamera.yaml`
-- [ ] Folder sesi sudah dibagikan ke Penjaga Data
-
-## Partisipan
-- [ ] P01-P08 sudah dikonfirmasi hadir
-- [ ] Penjelasan gestur dan tangan dominan sudah disampaikan
-- [ ] Izin/daftar hadir partisipan siap
-
-## Ruang
-- [ ] Slot Ruang Prodi 1 dikonfirmasi ke Pak Ardika Satria
-- [ ] Meja, kursi, dan posisi kamera sudah diuji
-- [ ] Lampu PWM 128 dan 255 sudah dicek
-"""
-    path.write_text(teks, encoding="utf-8")
-
-
 def tulis_panduan(path: Path, protokol: dict, baris: list[dict]) -> None:
     contoh = [r for r in baris if r["partisipan"] == protokol["peserta"][0]]
     bagian = [
-        "# Panduan Latihan Kering Tanpa Meja - Tim 13",
+        "# Panduan Dryrun Tanpa Meja - Tim 13",
         "",
         "Latihan ini dilakukan **tanpa meja, kamera, ESP32, atau lampu**. "
-        "Tujuannya melatih urutan, timing, dan pembacaan kartu.",
+        "Tujuannya melatih urutan, timing, dan pembacaan gestur.",
         "",
         "## Langkah",
         "",
-        "1. Siapkan 8 kartu gestur dan timer.",
+        "1. Siapkan 8 gestur dan timer.",
         "2. Operator membacakan urutan 48 kondisi untuk satu partisipan.",
         "3. Partisipan menahan gestur 3 detik, lalu menurunkan tangan 0,5 detik.",
         "4. Operator mencatat tangan dominan dan kendala di lembar sesi.",
@@ -414,7 +371,7 @@ def tulis_panduan(path: Path, protokol: dict, baris: list[dict]) -> None:
             "",
             "- [ ] Semua 48 kondisi dibacakan tanpa terlewat.",
             "- [ ] Timing 3 detik tahan + 0,5 detik turun konsisten.",
-            "- [ ] Kartu gestur mudah dikenali partisipan.",
+            "- [ ] gestur mudah dikenali partisipan.",
             "- [ ] Tangan dominan tercatat.",
             "- [ ] Tidak ada gestur yang tumpang tindih.",
             "",
@@ -437,22 +394,14 @@ def buat_sesi(
     tulis_label(sesi / "label.csv", rows)
     tulis_ringkasan(sesi / "ringkasan_sesi.json", protokol, rows, rencana)
     tulis_readme(sesi / "README.md", sesi, protokol, len(rows))
-    tulis_kartu(bahan / "KARTU_GESTUR.md", protokol)
+    tulis_kartu(bahan / "GESTUR.md", protokol)
     tulis_lembar(bahan / "LEMBAR_SESI.md", protokol)
-    tulis_checklist(bahan / "CHECKLIST_BAHAN_SLOT.md")
-    tulis_panduan(bahan / "PANDUAN_LATIHAN_KERING.md", protokol, rows)
-    shutil.copy2(sesi / "label.csv", bahan / "label_simulasi.csv")
+    tulis_panduan(bahan / "PANDUAN_DRYRUN.md", protokol, rows)
 
     lulus, log = latihan_kering(rows, protokol)
-    (sesi / "latihan_kering.log").write_text("\n".join(log), encoding="utf-8")
+    (sesi / "dryrun.log").write_text("\n".join(log), encoding="utf-8")
     if not lulus:
-        raise SystemExit("[meja] latihan kering GAGAL; periksa latihan_kering.log")
-
-    zip_path = keluar / f"{sesi.name}.zip"
-    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as arsip:
-        for berkas in sorted(sesi.rglob("*")):
-            if berkas.is_file():
-                arsip.write(berkas, berkas.relative_to(sesi.parent))
+        raise SystemExit("[meja] latihan kering GAGAL; periksa dryrun.log")
 
     bagikan = AKAR.parent / "bagikan" / "penjaga-data"
     bagikan.mkdir(parents=True, exist_ok=True)
@@ -460,8 +409,7 @@ def buat_sesi(
     if tujuan.exists():
         shutil.rmtree(tujuan)
     shutil.copytree(sesi, tujuan)
-    shutil.copy2(zip_path, bagikan / zip_path.name)
-    return sesi, zip_path, tujuan
+    return sesi, tujuan
 
 
 def main() -> None:
@@ -477,8 +425,8 @@ def main() -> None:
     parser.add_argument(
         "--keluaran",
         type=Path,
-        default=AKAR / "data" / "aktual",
-        help="folder induk sesi simulasi (default: data/aktual)",
+        default=AKAR / "data" / "simulasi",
+        help="folder induk sesi simulasi (default: data/simulasi)",
     )
     args = parser.parse_args()
 
@@ -501,13 +449,12 @@ def main() -> None:
         raise SystemExit(f"[meja] baris tidak cocok: {len(rows)} != {protokol['total']}")
 
     args.keluaran.mkdir(parents=True, exist_ok=True)
-    sesi, zip_path, tujuan = buat_sesi(rows, protokol, rencana, args.keluaran)
+    sesi, tujuan = buat_sesi(rows, protokol, rencana, args.keluaran)
 
     print(f"[meja] folder sesi   : {sesi}")
-    print(f"[meja] zip           : {zip_path}")
     print(f"[meja] bahan slot    : {sesi / 'bahan_slot'}")
     print(f"[meja] dibagikan ke  : {tujuan}")
-    print("[meja] latihan kering: LULUS (tanpa meja)")
+    print("[meja] latihan kering: LULUS")
     print(f"[meja] {len(rows)} kondisi tercatat di {sesi / 'label.csv'}")
 
 
