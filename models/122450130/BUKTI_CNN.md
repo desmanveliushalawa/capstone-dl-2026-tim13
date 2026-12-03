@@ -98,7 +98,8 @@ results/122450130/
 ├── cnn_metrics_{aktual,sim}_seed{1,2,3}.json
 ├── cnn_metrics_{aktual,sim}_{nobn,nodrop}_seed{1,2,3}.json
 ├── per_partisipan_lipatP0{1..5}_cnn.json
-└── (hasil Transformer tetap utuh di trf_metrics_*, tidak diubah PR ini)
+├── trf_metrics_*                                  # hasil Transformer tetap utuh
+└── _sisa/                                         # berkas lama yang tertimpa nama
 ```
 
 ## 6. Cara memverifikasi
@@ -115,10 +116,11 @@ python -c "import hashlib;print(hashlib.sha256(open('data/aktual/gestur_primer.n
 ## 7. Catatan
 
 - Data uji beku `P05` belum dievaluasi (`n_test = 0`).
-- `metrics.json` kini memuat hasil CNN data primer seed 1; hasil Transformer tetap ada
-  di `trf_metrics_*`.
-- Berkas lama yang namanya sempat bertabrakan atau salah label **tidak** di-commit;
-  hanya disimpan lokal di `results/122450130/_sisa/`.
+- `metrics.json` memuat hasil kanonik CNN data primer seed 1 (`0.363636 / 0.299523`,
+  `data_hash 1eb2c078…`); tabel ablasi di atas dihitung pada berkas 333 sampel yang
+  tersedia, bukan pada berkas primer. Hasil Transformer tetap ada di `trf_metrics_*`.
+- Berkas `results/122450130/_sisa/` berisi hasil lama yang namanya sempat bertabrakan
+  atau salah label; sengaja disimpan, bukan dihapus.
 - Berkas prediksi yang tersisa memakai akhiran jalur (`_cnn`/`_trf`) sehingga tidak
   tertukar: `pred_val_cnn_metrics_*`, `pred_val_pool/nopos_seed*_trf`,
   `pred_val_lipatP*_seed*_{cnn,trf}`.

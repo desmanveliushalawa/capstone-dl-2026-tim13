@@ -125,8 +125,7 @@ tetapi selisihnya masih dalam satu simpangan baku.
    menulis `metrics_seed*.json` yang sama untuk dua model, sehingga hasil CNN menimpa
    Transformer (dan sebaliknya). Diperbaiki: awalan `trf_`/`cnn_` + sumber
    (`aktual`/`sim`), dan `metrics.json` hanya ditulis untuk konfigurasi tugas.
-   Berkas yang sudah tertimpa dibuang dari repo (tidak di-commit); hanya salinan
-   lokal di `results/122450130/_sisa/` yang disimpan sebagai catatan pribadi.
+   Berkas yang sudah tertimpa dipindahkan ke `results/122450130/_sisa/`.
 3. **Urutan batch harus deterministik.** `torch.manual_seed` tidak mengatur
    `torch.randperm` tanpa `Generator`; sekarang memakai
    `torch.Generator().manual_seed(seed)` sehingga seed 1 dapat diulang persis.
