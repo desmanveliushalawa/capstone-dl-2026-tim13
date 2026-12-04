@@ -87,4 +87,41 @@ Pembimbing boleh menyesuaikan pilihan jalur dengan sifat data kasus tim. Syarat 
 optimizer dengan alasan tertulis, ≥ 1 regularisasi, tuning hyperparameter dengan catatan
 pencarian, ≥ 2 ablation, 3 seed pada konfigurasi akhir.
 
+---
+
+## Reproduksi Pipeline Tim 13 (Data Meja → Pemotong → 5 Jalur → Tabel Komparasi)
+
+Anggota Tim 13 (*Ruang Cerdas 5 Volt — Gestur Tangan Pengendali Meja*):
+`123450114` (AE), `122450130` (CNN), `122450125` (TL), `123450021` (RNN), `123450032` (Transformer).
+
+### 1. Instalasi Dependensi
+```bash
+pip install -r requirements.txt
+```
+
+### 2. Reproduksi pada Data Simulasi (`sprint/sprint-1/sesi_simulasi/`)
+```bash
+# 1. Verifikasi pemotong jendela & pemeriksaan kebocoran (82 butir)
+python sprint/sprint-1/meja.py --simulasi periksa sprint/sprint-1/sesi_simulasi
+
+# 2. Jalankan baseline + seluruh 5 jalur model & rakit tabel komparasi
+# (Windows PowerShell: $env:PYTHONIOENCODING="utf-8")
+python run_all.py --seeds 1
+```
+
+### 3. Reproduksi pada Data Primer Meja (`data/aktual/gestur_primer.npz`)
+```bash
+# 1. Ekstrak 21 landmark MediaPipe dari rekaman meja 18 Nov (setelah arsip ditaruh di data/aktual/)
+python scripts/ekstrak_landmark_aktual.py
+
+# 2. Jalankan seluruh 5 jalur model + baseline pada data primer
+# Windows PowerShell:
+$env:PYTHONIOENCODING="utf-8"; $env:PROTOKOL_SUMBER="aktual"; python run_all.py --seeds 1
+
+# 3. Jalankan pembanding non-DL (Random Forest + sudut sendi)
+python scripts/baseline_rf.py --seed 2026
+```
+
+Keluaran metrik tiap anggota tersimpan di `results/<nim>/metrics.json` (tervalidasi `data_hash` terhadap `data/MANIFEST.json`) dan tabel ringkasan tersimpan di `reports/hasil_komparasi.md`.
+
 Lisensi: MIT. Repo ini masuk Galeri Capstone sebagai portofolio setelah semester berakhir.
