@@ -11,3 +11,4 @@ __pycache__/
 *.task
 sprint/sprint-1/sesi_simulasi/landmark_mentah.npz
 # prediksi boleh di-commit (kecil); checkpoint model tidak
+sprint/sprint-1/SKRIP_VIDEO_DEMO_SPRINT1.*
