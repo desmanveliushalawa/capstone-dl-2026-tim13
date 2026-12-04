@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kartu Panduan 8 Gestur Tangan Meja Uji — Tim 13</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .instructions-box {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .instructions-text h3 {
+      font-size: 15px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .instructions-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .btn-print {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-print:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.4);
+    }
+    .class-num {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--card-border);
+    }
+    .icon {
+      font-size: 56px;
+      margin: 14px 0 10px 0;
+      line-height: 1;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .card-alias {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      background: rgba(15, 23, 42, 0.5);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(51, 65, 85, 0.5);
+      width: 100%;
+      text-align: left;
+    }
+    .card-desc strong {
+      color: #e2e8f0;
+    }
+    .footer-note {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-top: 20px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 16px;
+    }
+    @media print {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+        padding: 0;
+      }
+      .card {
+        background-color: #ffffff;
+        border: 2px solid #cbd5e1;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .card-title, .card-alias, .card-desc, .card-desc strong {
+        color: #000000 !important;
+      }
+      .btn-print, .badge {
+        display: none;
+      }
+      .instructions-box {
+        background: #f1f5f9;
+        border: 1px solid #94a3b8;
+        border-left: 4px solid #0284c7;
+      }
+      .class-num {
+        background: #e2e8f0;
+        color: #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="badge">Panduan Lapangan Meja Uji 5 Volt</div>
+      <h1>KARTU REFERENSI 8 GESTUR TANGAN</h1>
+      <p class="subtitle">Capstone Deep Learning: Ruang Cerdas 5 Volt (Tim 13) | Pengelola Meja: Pak Ardika Satria</p>
+    </header>
+
+    <div class="instructions-box">
+      <div class="instructions-text">
+        <h3>💡 Petunjuk Singkat untuk Partisipan (P01 - P08):</h3>
+        <p>1. Hadapkan telapak tangan ke kamera meja dengan jarak ± 50–70 cm.<br>
+           2. Tahan setiap gestur secara stabil selama <strong>3 detik</strong> saat lampu indikator aktif.<br>
+           3. Turunkan tangan ke meja saat jeda 0.5 detik sebelum berganti gestur.</p>
+      </div>
+      <button class="btn-print" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+    </div>
+
+    <div class="grid">
+      <!-- 0: Tangan Terbuka -->
+      <div class="card">
+        <span class="class-num">Kelas 0</span>
+        <div class="icon">🖐️</div>
+        <div class="card-title">Tangan Terbuka</div>
+        <div class="card-alias">Open Hand</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Telapak datar menghadap lurus ke arah kamera.<br>
+          <strong>Jari:</strong> Kelima jari direntangkan tegak dan terbuka lebar.
+        </div>
+      </div>
+
+      <!-- 1: Kepalan -->
+      <div class="card">
+        <span class="class-num">Kelas 1</span>
+        <div class="icon">✊</div>
+        <div class="card-title">Kepalan</div>
+        <div class="card-alias">Fist</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Punggung/sisi kepalan menghadap kamera.<br>
+          <strong>Jari:</strong> Semua jari menekuk menggenggam erat, ibu jari mengunci di depan jari telunjuk.
+        </div>
+      </div>
+
+      <!-- 2: Jempol ke Atas -->
+      <div class="card">
+        <span class="class-num">Kelas 2</span>
+        <div class="icon">👍</div>
+        <div class="card-title">Jempol ke Atas</div>
+        <div class="card-alias">Thumbs Up</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Sisi telapak menghadap kamera.<br>
+          <strong>Jari:</strong> Empat jari menggenggam rapat, ibu jari mengacung tegak lurus ke atas.
+        </div>
+      </div>
+
+      <!-- 3: Jempol ke Bawah -->
+      <div class="card">
+        <span class="class-num">Kelas 3</span>
+        <div class="icon">👎</div>
+        <div class="card-title">Jempol ke Bawah</div>
+        <div class="card-alias">Thumbs Down</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Sisi telapak menghadap kamera.<br>
+          <strong>Jari:</strong> Empat jari menggenggam rapat, ibu jari mengacung tegak lurus ke bawah.
+        </div>
+      </div>
+
+      <!-- 4: Telunjuk ke Atas -->
+      <div class="card">
+        <span class="class-num">Kelas 4</span>
+        <div class="icon">☝️</div>
+        <div class="card-title">Telunjuk ke Atas</div>
+        <div class="card-alias">Pointing Up</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Punggung atau telapak menghadap kamera.<br>
+          <strong>Jari:</strong> Jari telunjuk mengacung lurus ke atas, jari lainnya dan ibu jari tertekuk rapat.
+        </div>
+      </div>
+
+      <!-- 5: Dua Jari (V) -->
+      <div class="card">
+        <span class="class-num">Kelas 5</span>
+        <div class="icon">✌️</div>
+        <div class="card-title">Dua Jari (V)</div>
+        <div class="card-alias">Peace / V-Sign</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Telapak menghadap ke arah kamera.<br>
+          <strong>Jari:</strong> Telunjuk dan jari tengah membentuk huruf "V", jari manis dan kelingking ditekuk.
+        </div>
+      </div>
+
+      <!-- 6: Tanda OK -->
+      <div class="card">
+        <span class="class-num">Kelas 6</span>
+        <div class="icon">👌</div>
+        <div class="card-title">Tanda OK</div>
+        <div class="card-alias">OK Sign</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Telapak menghadap kamera.<br>
+          <strong>Jari:</strong> Ujung telunjuk dan ibu jari bertemu membentuk lingkaran, tiga jari lainnya tegak.
+        </div>
+      </div>
+
+      <!-- 7: Telapak Turun -->
+      <div class="card">
+        <span class="class-num">Kelas 7</span>
+        <div class="icon">👋</div>
+        <div class="card-title">Telapak Turun</div>
+        <div class="card-alias">Palm Down / Wave</div>
+        <div class="card-desc">
+          <strong>Posisi:</strong> Telapak menghadap kamera.<br>
+          <strong>Aksi:</strong> Tangan bergerak turun secara bertahap (satu-satunya gestur dinamis/transisi).
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Tim 13 Capstone Deep Learning ITERA © 2026 | Berkas Konfigurasi: <code>t13-gestur-kamera.yaml</code>
+    </div>
+  </div>
+
+</body>
+</html>
+
