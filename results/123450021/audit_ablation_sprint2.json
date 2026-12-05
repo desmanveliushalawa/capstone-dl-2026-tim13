@@ -1,0 +1,383 @@
+{
+  "catatan_data": "Sprint 2 memakai data Sprint 1 apa adanya (sprint/sprint-1/sesi_simulasi/, hash=2122804488d5d5e95141e832ebed91ed) dan bingkai mentah tim13_web-20261118-123656-9367. Data uji P05 tidak disentuh (--final tidak dijalankan).",
+  "audit_mediapipe": {
+    "mediapipe_version": "0.10.35",
+    "model_asset": "hand_landmarker.task",
+    "confidence_threshold": 0.1,
+    "total_tar_frames": 1670,
+    "visible_frames": 1049,
+    "black_hidden_frames": 621,
+    "detected_visible": 648,
+    "failed_visible": 401,
+    "detection_rate_visible_pct": 61.77,
+    "failure_rate_visible_pct": 38.23,
+    "detection_rate_all_tar_pct": 38.8,
+    "per_peserta": [
+      {
+        "peserta": "P01",
+        "frame_range": [
+          0,
+          239
+        ],
+        "total_frame": 240,
+        "terdeteksi": 97,
+        "rasio_deteksi_persen": 40.42,
+        "rasio_gagal_persen": 59.58,
+        "right_count": 90,
+        "left_count": 7,
+        "kondisi_lengkap_nframe_ge2": 13,
+        "kondisi_parsial_nframe_1": 19,
+        "kondisi_kosong_nframe_0": 16,
+        "n_sampel": 45
+      },
+      {
+        "peserta": "P02",
+        "frame_range": [
+          240,
+          439
+        ],
+        "total_frame": 200,
+        "terdeteksi": 65,
+        "rasio_deteksi_persen": 32.5,
+        "rasio_gagal_persen": 67.5,
+        "right_count": 64,
+        "left_count": 1,
+        "kondisi_lengkap_nframe_ge2": 9,
+        "kondisi_parsial_nframe_1": 21,
+        "kondisi_kosong_nframe_0": 18,
+        "n_sampel": 39
+      },
+      {
+        "peserta": "P03",
+        "frame_range": [
+          440,
+          632
+        ],
+        "total_frame": 193,
+        "terdeteksi": 163,
+        "rasio_deteksi_persen": 84.46,
+        "rasio_gagal_persen": 15.54,
+        "right_count": 148,
+        "left_count": 15,
+        "kondisi_lengkap_nframe_ge2": 38,
+        "kondisi_parsial_nframe_1": 5,
+        "kondisi_kosong_nframe_0": 5,
+        "n_sampel": 82
+      },
+      {
+        "peserta": "P04",
+        "frame_range": [
+          633,
+          846
+        ],
+        "total_frame": 214,
+        "terdeteksi": 158,
+        "rasio_deteksi_persen": 73.83,
+        "rasio_gagal_persen": 26.17,
+        "right_count": 155,
+        "left_count": 3,
+        "kondisi_lengkap_nframe_ge2": 39,
+        "kondisi_parsial_nframe_1": 5,
+        "kondisi_kosong_nframe_0": 4,
+        "n_sampel": 83
+      },
+      {
+        "peserta": "P05",
+        "frame_range": [
+          847,
+          1048
+        ],
+        "total_frame": 202,
+        "terdeteksi": 165,
+        "rasio_deteksi_persen": 81.68,
+        "rasio_gagal_persen": 18.32,
+        "right_count": 159,
+        "left_count": 6,
+        "kondisi_lengkap_nframe_ge2": 40,
+        "kondisi_parsial_nframe_1": 4,
+        "kondisi_kosong_nframe_0": 4,
+        "n_sampel": 84
+      }
+    ]
+  },
+  "ablation_1_geser_label": [
+    {
+      "varian": "G0 (geser +0)",
+      "geser_kondisi": 0,
+      "jendela_detik": 0.0,
+      "n_sampel_cv": 249,
+      "logreg_lopo_acc": 0.1498,
+      "logreg_lopo_f1": 0.1175,
+      "logreg_p04_acc": 0.1446,
+      "rf_lopo_acc": 0.1136,
+      "rf_lopo_f1": 0.1
+    },
+    {
+      "varian": "G1 (geser +1)",
+      "geser_kondisi": 1,
+      "jendela_detik": 3.5,
+      "n_sampel_cv": 244,
+      "logreg_lopo_acc": 0.148,
+      "logreg_lopo_f1": 0.1054,
+      "logreg_p04_acc": 0.1728,
+      "rf_lopo_acc": 0.096,
+      "rf_lopo_f1": 0.0876
+    },
+    {
+      "varian": "G1 (geser +2)",
+      "geser_kondisi": 2,
+      "jendela_detik": 7.0,
+      "n_sampel_cv": 238,
+      "logreg_lopo_acc": 0.0945,
+      "logreg_lopo_f1": 0.0741,
+      "logreg_p04_acc": 0.0506,
+      "rf_lopo_acc": 0.1053,
+      "rf_lopo_f1": 0.0869
+    },
+    {
+      "varian": "G1 (geser +3)",
+      "geser_kondisi": 3,
+      "jendela_detik": 10.5,
+      "n_sampel_cv": 232,
+      "logreg_lopo_acc": 0.1243,
+      "logreg_lopo_f1": 0.1087,
+      "logreg_p04_acc": 0.1429,
+      "rf_lopo_acc": 0.0917,
+      "rf_lopo_f1": 0.0704
+    }
+  ],
+  "ablation_2_modalitas_badan_vs_tangan": [
+    {
+      "modalitas": "P0: RGB Badan Atas (32x32)",
+      "model": "rf",
+      "lopo_acc": 0.1437,
+      "lopo_f1": 0.0511,
+      "p04_acc": 0.1325,
+      "p04_f1": 0.0296
+    },
+    {
+      "modalitas": "P0: RGB Badan Atas (32x32)",
+      "model": "cnn2d",
+      "lopo_acc": 0.1503,
+      "lopo_f1": 0.0466,
+      "p04_acc": 0.1446,
+      "p04_f1": 0.0316
+    },
+    {
+      "modalitas": "P0: RGB Badan Atas (32x32)",
+      "model": "rnn_rows",
+      "lopo_acc": 0.1535,
+      "lopo_f1": 0.0518,
+      "p04_acc": 0.1325,
+      "p04_f1": 0.0629
+    },
+    {
+      "modalitas": "P1a: RGB ROI Tangan (32x32)",
+      "model": "rf",
+      "lopo_acc": 0.101,
+      "lopo_f1": 0.0474,
+      "p04_acc": 0.1205,
+      "p04_f1": 0.0841
+    },
+    {
+      "modalitas": "P1a: RGB ROI Tangan (32x32)",
+      "model": "cnn2d",
+      "lopo_acc": 0.1496,
+      "lopo_f1": 0.077,
+      "p04_acc": 0.0482,
+      "p04_f1": 0.0237
+    },
+    {
+      "modalitas": "P1a: RGB ROI Tangan (32x32)",
+      "model": "rnn_rows",
+      "lopo_acc": 0.1577,
+      "lopo_f1": 0.0994,
+      "p04_acc": 0.1205,
+      "p04_f1": 0.0829
+    },
+    {
+      "modalitas": "P1b: 21 Titik MediaPipe (63/210d)",
+      "model": "rf",
+      "lopo_acc": 0.1136,
+      "lopo_f1": 0.1,
+      "p04_acc": 0.0964,
+      "p04_f1": 0.0868
+    },
+    {
+      "modalitas": "P1b: 21 Titik MediaPipe (10f tulang)",
+      "model": "bigru_s2",
+      "lopo_acc": 0.1397,
+      "lopo_f1": 0.1011,
+      "p04_acc": 0.1566,
+      "p04_f1": 0.1425
+    }
+  ],
+  "ablation_3_kelengkapan_rekaman": [
+    {
+      "varian": "Q0: Semua kondisi P01-P04",
+      "n_sampel": 249,
+      "bigru_lopo_acc": 0.1272,
+      "bigru_lopo_f1": 0.1037,
+      "rf_lopo_acc": 0.1136,
+      "rf_lopo_f1": 0.1
+    },
+    {
+      "varian": "Q1: Kondisi bingkai lengkap (n_frame >= 2)",
+      "n_sampel": 199,
+      "bigru_lopo_acc": 0.1179,
+      "bigru_lopo_f1": 0.0696,
+      "rf_lopo_acc": 0.146,
+      "rf_lopo_f1": 0.1024
+    }
+  ],
+  "ablation_4_acak_vs_partisipan": [
+    {
+      "skema": "S0: Split Acak per Contoh (4-Fold Stratified, bocor partisipan)",
+      "n_sampel": 249,
+      "bigru_acc": 0.1927,
+      "bigru_f1": 0.1869,
+      "rf_acc": 0.3374,
+      "rf_f1": 0.3283
+    },
+    {
+      "skema": "S1: Split per Partisipan (GroupKFold LOPO P01-P04, protokol benar)",
+      "n_sampel": 249,
+      "bigru_acc": 0.1272,
+      "bigru_f1": 0.1037,
+      "rf_acc": 0.1136,
+      "rf_f1": 0.1
+    }
+  ],
+  "ablation_5_rnn_dan_3seed": {
+    "ablation_arsitektur": [
+      {
+        "varian": "sprint1_bilstm",
+        "seed": 1,
+        "lopo_acc": 0.1278,
+        "lopo_f1": 0.0982,
+        "p04_beku_acc": 0.1084,
+        "p04_beku_f1": 0.0895
+      },
+      {
+        "varian": "tanpa_tulang",
+        "seed": 1,
+        "lopo_acc": 0.1063,
+        "lopo_f1": 0.0711,
+        "p04_beku_acc": 0.1084,
+        "p04_beku_f1": 0.087
+      },
+      {
+        "varian": "mean_pool",
+        "seed": 1,
+        "lopo_acc": 0.1202,
+        "lopo_f1": 0.1064,
+        "p04_beku_acc": 0.1084,
+        "p04_beku_f1": 0.1119
+      },
+      {
+        "varian": "akhir",
+        "seed": 1,
+        "lopo_acc": 0.1397,
+        "lopo_f1": 0.1011,
+        "p04_beku_acc": 0.1566,
+        "p04_beku_f1": 0.1538
+      }
+    ],
+    "tiga_seed_akhir": [
+      {
+        "seed": 1,
+        "lopo_acc_mean": 0.1397,
+        "lopo_f1_mean": 0.1011,
+        "per_peserta": {
+          "P01": {
+            "acc": 0.1778,
+            "f1": 0.1149,
+            "n": 45
+          },
+          "P02": {
+            "acc": 0.1026,
+            "f1": 0.0732,
+            "n": 39
+          },
+          "P03": {
+            "acc": 0.122,
+            "f1": 0.0739,
+            "n": 82
+          },
+          "P04": {
+            "acc": 0.1566,
+            "f1": 0.1425,
+            "n": 83
+          }
+        },
+        "p04_beku_acc": 0.1566,
+        "p04_beku_f1": 0.1538
+      },
+      {
+        "seed": 2,
+        "lopo_acc_mean": 0.0858,
+        "lopo_f1_mean": 0.071,
+        "per_peserta": {
+          "P01": {
+            "acc": 0.1111,
+            "f1": 0.0948,
+            "n": 45
+          },
+          "P02": {
+            "acc": 0.0256,
+            "f1": 0.0156,
+            "n": 39
+          },
+          "P03": {
+            "acc": 0.1463,
+            "f1": 0.1264,
+            "n": 82
+          },
+          "P04": {
+            "acc": 0.0602,
+            "f1": 0.0473,
+            "n": 83
+          }
+        },
+        "p04_beku_acc": 0.0602,
+        "p04_beku_f1": 0.0549
+      },
+      {
+        "seed": 3,
+        "lopo_acc_mean": 0.1029,
+        "lopo_f1_mean": 0.0923,
+        "per_peserta": {
+          "P01": {
+            "acc": 0.1556,
+            "f1": 0.1144,
+            "n": 45
+          },
+          "P02": {
+            "acc": 0.0256,
+            "f1": 0.0357,
+            "n": 39
+          },
+          "P03": {
+            "acc": 0.1098,
+            "f1": 0.0982,
+            "n": 82
+          },
+          "P04": {
+            "acc": 0.1205,
+            "f1": 0.1211,
+            "n": 83
+          }
+        },
+        "p04_beku_acc": 0.1325,
+        "p04_beku_f1": 0.1198
+      }
+    ],
+    "ringkasan_3seed": {
+      "lopo_acc": "0.1095 ± 0.0275",
+      "lopo_f1": "0.0881 ± 0.0155",
+      "p04_beku_acc": "0.1164 ± 0.0502",
+      "p04_beku_f1": "0.1095 ± 0.0502"
+    }
+  },
+  "durasi_total_detik": 601.21
+}
