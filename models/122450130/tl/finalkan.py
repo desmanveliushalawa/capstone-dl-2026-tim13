@@ -6,9 +6,9 @@ Konfigurasi akhir Sprint 2 (hasil ablation P):
   * split  : beku per partisipan, latih P01–P03, validasi P04, uji P05 disisihkan
   * seed   : 1, 2, 3
 
-``run.py`` tetap menjadi kontrak utama (``python models/122450125/run.py --seed N``).
+``run_tl.py`` tetap menjadi kontrak utama (``python models/122450130/tl/run_tl.py --seed N``).
 Skrip ini hanya menjalankannya tiga kali, menyalin keluaran per seed, lalu menulis
-``metrics.json`` kanonis dari seed 1.
+``results/122450130/tl/metrics.json`` kanonis dari seed 1.
 
 Catatan provenance ``data_hash``: penilai ``src.common.evaluate`` menghitung hash dari
 ``data/aktual/gestur_primer.npz`` lokal (01ac…), sedangkan MANIFEST tim mencantumkan
@@ -16,7 +16,7 @@ Catatan provenance ``data_hash``: penilai ``src.common.evaluate`` menghitung has
 ``data_hash`` disetel ke nilai MANIFEST, dan hash lokal/sesi yang sebenarnya tetap
 dicatat di ``data_hash_lokal`` / ``data_hash_sesi``.
 
-    python models/122450125/finalkan.py
+    python models/122450130/tl/finalkan.py
 """
 from __future__ import annotations
 
@@ -31,15 +31,15 @@ from pathlib import Path
 
 import numpy as np
 
-AKAR = Path(__file__).resolve().parents[2]
+AKAR = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(AKAR))
 
 from src.common import manifest  # noqa: E402
 from src.protokol import sesi  # noqa: E402
 
-NIM = "122450125"
-HASIL = AKAR / "results" / NIM
-RUN = AKAR / "models" / NIM / "run.py"
+NIM = "122450130"
+HASIL = AKAR / "results" / "122450130" / "tl"
+RUN = AKAR / "models" / "122450130" / "tl" / "run_tl.py"
 
 
 def _baca_json(path: Path) -> dict:

@@ -1,0 +1,44 @@
+{
+  "metrik": {
+    "val_acc": 0.120482,
+    "val_macro_f1": 0.081938
+  },
+  "seed": 1,
+  "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+  "perangkat": "cpu laptop",
+  "model": "tl",
+  "n_val": 83,
+  "n_test": 0,
+  "durasi_detik": 10.1,
+  "data_hash_lokal": "01ac48653649b59c2590962f3492e9a1",
+  "data_hash_sesi": "e5f6a5b0c2789053b1a2f645a5bf3859",
+  "catatan_hash": "data_hash mengikuti MANIFEST tim (wajib DoD); data_hash_lokal adalah nilai yang dihitung src.common.evaluate dari salinan lokal data/aktual/gestur_primer.npz; data_hash_sesi adalah hash dataset sesi simulasi yang benar-benar dipakai dan cocok dengan MANIFEST.sesi_simulasi.",
+  "input": "roi_resmi (sprint/sprint-1/sesi_simulasi/roi)",
+  "backbone": "MobileNetV3-Small ImageNet (frozen)",
+  "split": {
+    "latih": [
+      "P01",
+      "P02",
+      "P03"
+    ],
+    "validasi": [
+      "P04"
+    ],
+    "uji": [
+      "P05"
+    ],
+    "uji_disentuh": false
+  },
+  "seed_dijalankan": [
+    1,
+    2,
+    3
+  ],
+  "ringkasan_3seed": {
+    "val_acc_rata": 0.100402,
+    "val_acc_simpangan": 0.02508,
+    "val_macro_f1_rata": 0.051971,
+    "val_macro_f1_simpangan": 0.031984,
+    "durasi_rata": 10.07
+  }
+}

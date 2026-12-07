@@ -1,5 +1,5 @@
 {
-  "nim": "122450125",
+  "nim": "122450130",
   "input": "roi_resmi",
   "split": {
     "latih": [
@@ -23,17 +23,17 @@
     "1": {
       "val_acc": 0.120482,
       "val_macro_f1": 0.081938,
-      "durasi_detik": 11.3
+      "durasi_detik": 10.1
     },
     "2": {
       "val_acc": 0.108434,
       "val_macro_f1": 0.055682,
-      "durasi_detik": 11.1
+      "durasi_detik": 10.0
     },
     "3": {
       "val_acc": 0.072289,
       "val_macro_f1": 0.018293,
-      "durasi_detik": 11.1
+      "durasi_detik": 10.1
     }
   },
   "ringkasan": {
@@ -41,7 +41,7 @@
     "val_acc_simpangan": 0.02508,
     "val_macro_f1_rata": 0.051971,
     "val_macro_f1_simpangan": 0.031984,
-    "durasi_rata": 11.17
+    "durasi_rata": 10.07
   },
   "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
   "data_hash_lokal": "01ac48653649b59c2590962f3492e9a1",

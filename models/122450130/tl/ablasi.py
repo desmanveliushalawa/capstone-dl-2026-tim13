@@ -19,12 +19,12 @@ Aturan protokol:
     yang dilatih, sama seperti ``run.py``.
 
 Keluaran:
-  * ``models/122450125/hasil/ablasi.json`` — angka mentah;
-  * ``models/122450125/hasil/ablasi.md`` — tabel siap kutip.
+  * ``models/122450130/tl/hasil/ablasi.json`` — angka mentah;
+  * ``models/122450130/tl/hasil/ablasi.md`` — tabel siap kutip.
 
 Jalankan dari akar repo:
 
-    python models/122450125/ablasi.py
+    python models/122450130/tl/ablasi.py
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ from pathlib import Path
 
 import numpy as np
 
-AKAR = Path(__file__).resolve().parents[2]
+AKAR = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(AKAR))
 sys.path.insert(0, str(AKAR / "models" / "122450130"))
 
@@ -55,7 +55,7 @@ SESI_DIR = AKAR / "sprint" / "sprint-1" / "sesi_simulasi"
 ROI_DIR = SESI_DIR / "roi"
 CACHE_LANDMARK = SESI_DIR / "landmark_mentah.npz"
 TAR = AKAR / "data" / "tim13_web-20261118-123656-9367.tar"
-KELUARAN = AKAR / "models" / "122450125" / "hasil"
+KELUARAN = AKAR / "models" / "122450130" / "tl" / "hasil"
 
 NAMA_GESTUR = [
     "tangan terbuka",

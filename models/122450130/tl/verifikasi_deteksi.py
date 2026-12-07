@@ -5,7 +5,7 @@ MediaPipe. Skrip ini menjalankan ulang deteksi pada frame yang sama dengan
 MediaPipe yang terpasang sekarang, lalu membandingkan jumlah frame bertangan
 dengan cache. Dataset tidak diubah.
 
-    python models/122450125/verifikasi_deteksi.py
+    python models/122450130/tl/verifikasi_deteksi.py
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-AKAR = Path(__file__).resolve().parents[2]
+AKAR = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(AKAR / "models" / "122450130"))
 
 from pemotong import deteksi, rekaman  # noqa: E402
