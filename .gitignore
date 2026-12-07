@@ -2,6 +2,13 @@
 data/*
 !data/simulasi
 !data/MANIFEST.json
+# laporan pemeriksaan sesi ikut di-commit (kecil, bukan dataset)
+!data/CATATAN-SESI.md
+!data/hasil_periksa_sesi.json
+# berkas penyerahan sesi (kecil: label 384 baris, telemetri sensor, manifest)
+!data/label.csv
+!data/sensor_meja.csv
+!data/manifest_sesi.json
 *.pt
 *.pth
 *.ckpt

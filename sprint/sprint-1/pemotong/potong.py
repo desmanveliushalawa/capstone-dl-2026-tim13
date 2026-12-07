@@ -102,6 +102,34 @@ def _hash_berkas(path: Path) -> str:
     return h.hexdigest()[:32]
 
 
+def pilih_indeks(
+    valid: np.ndarray,
+    t: np.ndarray,
+    mulai: float,
+    akhir: float,
+    buang: float = 1.0,
+    a: int = 0,
+    z: int | None = None,
+) -> np.ndarray:
+    """Indeks frame yang masuk jendela ``[mulai + buang, akhir)``.
+
+    Aturan ini dipakai langsung oleh :func:`jalankan` dan diuji oleh
+    ``tests/test_pemotong.py`` supaya buang-1-detik dan batas blok tidak berubah
+    tanpa sengaja. Frame di luar blok ``[a, z)`` dan frame tanpa tangan selalu
+    dikeluarkan.
+    """
+    valid = np.asarray(valid, bool)
+    t = np.asarray(t, np.float64)
+    if z is None:
+        z = len(t)
+    if akhir - mulai <= buang:
+        return np.array([], dtype=int)
+    idx = np.arange(len(t))
+    return np.flatnonzero(
+        valid & (t >= mulai + buang) & (t < akhir) & (idx >= a) & (idx < z)
+    )
+
+
 def jalankan(
     plan_path: str | Path,
     tar_path: str | Path,
@@ -199,12 +227,7 @@ def jalankan(
                 kid = rencana.id_kondisi(peserta, k)
                 mulai = t_mulai + k_idx * cad
                 akhir = mulai + durasi if mode_slot == "rencana" else min(mulai + durasi, mulai + cad)
-                if akhir - mulai <= buang:
-                    sel = np.array([], dtype=int)
-                else:
-                    sel = np.flatnonzero(
-                        valid & (t >= mulai + buang) & (t < akhir) & (np.arange(len(t)) >= a) & (np.arange(len(t)) < z)
-                    )
+                sel = pilih_indeks(valid, t, mulai, akhir, buang, a, z)
                 n_frame = int(len(sel))
 
                 luas = np.array([np.prod(bbox[i][2:] - bbox[i][:2]) if valid[i] else 0.0 for i in sel]) if n_frame else np.array([])
