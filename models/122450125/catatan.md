@@ -29,6 +29,8 @@
 
 Kegagalan deteksi paling besar pada P01/P02. Dataset hanya mengambil frame yang tangannya terdeteksi, sehingga 333 sampel tidak mewakili 1.670 frame mentah; angka 61,77% adalah batas cakupan rekaman, bukan performa model.
 
+Cache `landmark_mentah.npz` dibuat 26 Nov 2026 dan tidak menyimpan versi MediaPipe. Verifikasi ulang seluruh 1.049 frame dengan MediaPipe 1.3.0 pada 7 Des 2026 menghasilkan **648 deteksi**, sama dengan cache (`models/122450125/verifikasi_deteksi.py`).
+
 ## Alasan optimizer
 
 Optimizer yang digunakan adalah **AdamW** dengan learning rate `0.002` dan weight decay `0.0001` (`1e-4`). AdamW dipilih karena menggunakan *adaptive learning rate* untuk menyesuaikan pembaruan parameter berdasarkan estimasi gradien. Selain itu, AdamW menerapkan *weight decay* secara terpisah dari pembaruan gradien sehingga membantu mengendalikan kompleksitas model dan mengurangi risiko *overfitting* pada data kecil (166 sampel latih).
