@@ -1,0 +1,63 @@
+{
+  "lipat": "P01",
+  "data_hash": "2122804488d5d5e95141e832ebed91ed",
+  "runs": [
+    {
+      "seed": 1,
+      "peserta_lipat": "P01",
+      "fitur": "sudut_jarak_30",
+      "class_weight": "balanced",
+      "n_uji": 45,
+      "akurasi": 0.111111,
+      "f1_makro": 0.089107,
+      "durasi_detik": 1.298,
+      "per_peserta": [
+        {
+          "peserta": "P01",
+          "n": 45,
+          "akurasi": 0.1111111111111111,
+          "f1_makro": 0.0891071647650595,
+          "n_kelas_benar": 8
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "peserta_lipat": "P01",
+      "fitur": "sudut_jarak_30",
+      "class_weight": "balanced",
+      "n_uji": 45,
+      "akurasi": 0.111111,
+      "f1_makro": 0.081731,
+      "durasi_detik": 1.335,
+      "per_peserta": [
+        {
+          "peserta": "P01",
+          "n": 45,
+          "akurasi": 0.1111111111111111,
+          "f1_makro": 0.08173076923076923,
+          "n_kelas_benar": 8
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "peserta_lipat": "P01",
+      "fitur": "sudut_jarak_30",
+      "class_weight": "balanced",
+      "n_uji": 45,
+      "akurasi": 0.155556,
+      "f1_makro": 0.102855,
+      "durasi_detik": 1.211,
+      "per_peserta": [
+        {
+          "peserta": "P01",
+          "n": 45,
+          "akurasi": 0.15555555555555556,
+          "f1_makro": 0.10285547785547786,
+          "n_kelas_benar": 8
+        }
+      ]
+    }
+  ]
+}

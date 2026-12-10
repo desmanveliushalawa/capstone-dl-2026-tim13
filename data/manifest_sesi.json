@@ -1,0 +1,31 @@
+{
+  "sumber": "Penyerahan data sesi meja uji Tim 13 (paket simulasi/dry-run 30 November 2026)",
+  "sesi": "sesi-simulasi-20261130-193507",
+  "slot": "Kamis, 12 November 2026, 11.00 - 12.00 WIB",
+  "pengelola_meja": "Pak Ardika Satria",
+  "status": "simulasi/dry-run; bukan rekaman aktual",
+  "berkas": [
+    {
+      "nama": "data/label.csv",
+      "sha256_32": "56ba1f870b3af9b15ded4a01f86641dc"
+    },
+    {
+      "nama": "data/sensor_meja.csv",
+      "sha256_32": "ad91c01f7c0fbb974220226b6c13f01e"
+    }
+  ],
+  "jumlah_kondisi": 384,
+  "partisipan": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08"
+  ],
+  "data_hash": "446fff72fc1f5520997cad5bd1783810",
+  "algoritma": "sha256(nama + isi setiap berkas, urut nama) + b'sesi:meja', dipotong 32 heksadesimal",
+  "catatan": "Audio dan citra tidak disimpan di repo; berada di penyimpanan tim. data_hash kanonik dataset primer tetap 1eb2c0788c58a99821d9b44aea1f7c48 di data/MANIFEST.json."
+}

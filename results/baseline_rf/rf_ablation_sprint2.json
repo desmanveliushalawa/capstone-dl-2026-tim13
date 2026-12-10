@@ -1,0 +1,318 @@
+{
+  "data_hash": "2122804488d5d5e95141e832ebed91ed",
+  "catatan": "Audit non-DL Sprint 2 pada sesi_simulasi (P01-P04 LOPO & Split Beku P04; P05 disisihkan).",
+  "ablation_fitur": [
+    {
+      "fitur": "koordinat_63",
+      "n_features": 63,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1181,
+      "lopo_f1": 0.099,
+      "p04_acc": 0.0964,
+      "p04_f1": 0.0762,
+      "latensi_inferensi_ms": 94.207,
+      "durasi_detik": 4.19
+    },
+    {
+      "fitur": "sudut_jarak_30",
+      "n_features": 30,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.126,
+      "lopo_f1": 0.1146,
+      "p04_acc": 0.0843,
+      "p04_f1": 0.0948,
+      "latensi_inferensi_ms": 113.291,
+      "durasi_detik": 8.11
+    },
+    {
+      "fitur": "gabungan_93",
+      "n_features": 93,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1366,
+      "lopo_f1": 0.1153,
+      "p04_acc": 0.0964,
+      "p04_f1": 0.0773,
+      "latensi_inferensi_ms": 84.097,
+      "durasi_detik": 7.02
+    },
+    {
+      "fitur": "jarak_berpasangan_210",
+      "n_features": 210,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.0929,
+      "lopo_f1": 0.0763,
+      "p04_acc": 0.0843,
+      "p04_f1": 0.0717,
+      "latensi_inferensi_ms": 72.675,
+      "durasi_detik": 6.47
+    }
+  ],
+  "ablation_bobot_kelas": [
+    {
+      "fitur": "sudut_jarak_30",
+      "n_features": 30,
+      "class_weight": "none",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1199,
+      "lopo_f1": 0.0981,
+      "p04_acc": 0.0723,
+      "p04_f1": 0.0777,
+      "latensi_inferensi_ms": 72.241,
+      "durasi_detik": 6.18
+    },
+    {
+      "fitur": "sudut_jarak_30",
+      "n_features": 30,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.126,
+      "lopo_f1": 0.1146,
+      "p04_acc": 0.0843,
+      "p04_f1": 0.0948,
+      "latensi_inferensi_ms": 74.151,
+      "durasi_detik": 5.69
+    },
+    {
+      "fitur": "sudut_jarak_30",
+      "n_features": 30,
+      "class_weight": "balanced_subsample",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1279,
+      "lopo_f1": 0.1141,
+      "p04_acc": 0.0482,
+      "p04_f1": 0.0592,
+      "latensi_inferensi_ms": 75.676,
+      "durasi_detik": 7.74
+    },
+    {
+      "fitur": "gabungan_93",
+      "n_features": 93,
+      "class_weight": "none",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1093,
+      "lopo_f1": 0.0938,
+      "p04_acc": 0.0964,
+      "p04_f1": 0.0761,
+      "latensi_inferensi_ms": 74.328,
+      "durasi_detik": 6.28
+    },
+    {
+      "fitur": "gabungan_93",
+      "n_features": 93,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1366,
+      "lopo_f1": 0.1153,
+      "p04_acc": 0.0964,
+      "p04_f1": 0.0773,
+      "latensi_inferensi_ms": 73.673,
+      "durasi_detik": 5.84
+    },
+    {
+      "fitur": "gabungan_93",
+      "n_features": 93,
+      "class_weight": "balanced_subsample",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1187,
+      "lopo_f1": 0.104,
+      "p04_acc": 0.0964,
+      "p04_f1": 0.0801,
+      "latensi_inferensi_ms": 86.525,
+      "durasi_detik": 7.62
+    }
+  ],
+  "ablation_klasifier": [
+    {
+      "fitur": "sudut_jarak_30",
+      "n_features": 30,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.126,
+      "lopo_f1": 0.1146,
+      "p04_acc": 0.0843,
+      "p04_f1": 0.0948,
+      "latensi_inferensi_ms": 73.65,
+      "durasi_detik": 6.4
+    },
+    {
+      "fitur": "gabungan_93",
+      "n_features": 93,
+      "class_weight": "balanced",
+      "classifier": "rf",
+      "seed": 1,
+      "lopo_acc": 0.1366,
+      "lopo_f1": 0.1153,
+      "p04_acc": 0.0964,
+      "p04_f1": 0.0773,
+      "latensi_inferensi_ms": 71.809,
+      "durasi_detik": 5.91
+    },
+    {
+      "fitur": "sudut_jarak_30",
+      "n_features": 30,
+      "class_weight": "balanced",
+      "classifier": "et",
+      "seed": 1,
+      "lopo_acc": 0.1062,
+      "lopo_f1": 0.0917,
+      "p04_acc": 0.0482,
+      "p04_f1": 0.0481,
+      "latensi_inferensi_ms": 72.232,
+      "durasi_detik": 5.76
+    },
+    {
+      "fitur": "gabungan_93",
+      "n_features": 93,
+      "class_weight": "balanced",
+      "classifier": "et",
+      "seed": 1,
+      "lopo_acc": 0.1149,
+      "lopo_f1": 0.0942,
+      "p04_acc": 0.0843,
+      "p04_f1": 0.0692,
+      "latensi_inferensi_ms": 83.652,
+      "durasi_detik": 6.29
+    },
+    {
+      "fitur": "sudut_jarak_30",
+      "n_features": 30,
+      "class_weight": "balanced",
+      "classifier": "logreg",
+      "seed": 1,
+      "lopo_acc": 0.1339,
+      "lopo_f1": 0.1053,
+      "p04_acc": 0.1205,
+      "p04_f1": 0.1235,
+      "latensi_inferensi_ms": 0.694,
+      "durasi_detik": 0.28
+    },
+    {
+      "fitur": "gabungan_93",
+      "n_features": 93,
+      "class_weight": "balanced",
+      "classifier": "logreg",
+      "seed": 1,
+      "lopo_acc": 0.1317,
+      "lopo_f1": 0.0831,
+      "p04_acc": 0.1566,
+      "p04_f1": 0.1426,
+      "latensi_inferensi_ms": 0.0,
+      "durasi_detik": 0.37
+    }
+  ],
+  "tiga_seed_konfigurasi": {
+    "sudut_jarak_30": {
+      "runs": [
+        {
+          "fitur": "sudut_jarak_30",
+          "n_features": 30,
+          "class_weight": "balanced",
+          "classifier": "rf",
+          "seed": 1,
+          "lopo_acc": 0.126,
+          "lopo_f1": 0.1146,
+          "p04_acc": 0.0843,
+          "p04_f1": 0.0948,
+          "latensi_inferensi_ms": 82.537,
+          "durasi_detik": 6.28
+        },
+        {
+          "fitur": "sudut_jarak_30",
+          "n_features": 30,
+          "class_weight": "balanced",
+          "classifier": "rf",
+          "seed": 2,
+          "lopo_acc": 0.1162,
+          "lopo_f1": 0.1046,
+          "p04_acc": 0.0723,
+          "p04_f1": 0.0644,
+          "latensi_inferensi_ms": 77.861,
+          "durasi_detik": 5.77
+        },
+        {
+          "fitur": "sudut_jarak_30",
+          "n_features": 30,
+          "class_weight": "balanced",
+          "classifier": "rf",
+          "seed": 3,
+          "lopo_acc": 0.1283,
+          "lopo_f1": 0.1109,
+          "p04_acc": 0.0843,
+          "p04_f1": 0.0826,
+          "latensi_inferensi_ms": 88.854,
+          "durasi_detik": 5.69
+        }
+      ],
+      "ringkasan": {
+        "lopo_acc": "0.1235 ± 0.0064",
+        "lopo_f1": "0.1100 ± 0.0051",
+        "p04_acc": "0.0803 ± 0.0069",
+        "p04_f1": "0.0806 ± 0.0153"
+      }
+    },
+    "gabungan_93": {
+      "runs": [
+        {
+          "fitur": "gabungan_93",
+          "n_features": 93,
+          "class_weight": "balanced",
+          "classifier": "rf",
+          "seed": 1,
+          "lopo_acc": 0.1366,
+          "lopo_f1": 0.1153,
+          "p04_acc": 0.0964,
+          "p04_f1": 0.0773,
+          "latensi_inferensi_ms": 81.964,
+          "durasi_detik": 6.82
+        },
+        {
+          "fitur": "gabungan_93",
+          "n_features": 93,
+          "class_weight": "balanced",
+          "classifier": "rf",
+          "seed": 2,
+          "lopo_acc": 0.1115,
+          "lopo_f1": 0.0949,
+          "p04_acc": 0.0723,
+          "p04_f1": 0.0529,
+          "latensi_inferensi_ms": 74.331,
+          "durasi_detik": 6.03
+        },
+        {
+          "fitur": "gabungan_93",
+          "n_features": 93,
+          "class_weight": "balanced",
+          "classifier": "rf",
+          "seed": 3,
+          "lopo_acc": 0.0931,
+          "lopo_f1": 0.0836,
+          "p04_acc": 0.0843,
+          "p04_f1": 0.073,
+          "latensi_inferensi_ms": 103.444,
+          "durasi_detik": 6.39
+        }
+      ],
+      "ringkasan": {
+        "lopo_acc": "0.1137 ± 0.0218",
+        "lopo_f1": "0.0979 ± 0.0161",
+        "p04_acc": "0.0843 ± 0.0121",
+        "p04_f1": "0.0677 ± 0.0130"
+      }
+    }
+  }
+}

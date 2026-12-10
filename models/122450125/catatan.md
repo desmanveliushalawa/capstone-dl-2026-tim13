@@ -21,9 +21,16 @@ Optimizer yang digunakan dalam model adalah **AdamW** dengan learning rate sebes
 
 ## Ablation (>= 2)
 
-*(Akan dieksekusi pada Sprint 2: perbandingan tanpa vs dengan Dropout/BatchNorm, serta perbandingan variasi dimensi feature embedding).*
+| Varian | Sumber / Kondisi | Val Acc | Val Macro-F1 | Kesimpulan |
+|---|---|---|---|---|
+| **MobileNetV3-Small (ROI 224×224)** | Simulasi (`n_val=83`) | 0.1446 | 0.0983 | Setara tebakan acak (12.5%) karena laju kamera 1 fps & 38.23% frame tanpa deteksi tangan. |
+| **TransferMLPGesture (63 fitur pose)** | Aktual (`n_val=33`, seed 1) | 0.3636 | 0.2807 | Representasi 21 titik MediaPipe lebih stabil daripada piksel ROI mentah pada jumlah sampel terbatas. |
 
 ## Hasil 3 seed konfigurasi akhir
 
-* Seed 1 (Sprint 1, dataset primer): `val_acc = 0.333333`, `val_macro_f1 = 0.27381` (`data_hash: 1150045b5a6138cdfab7328c10b42243`).
-* *(Seed 2 dan Seed 3 akan dijalankan pada Sprint 2).*
+| Seed | Val Acc | Val Macro-F1 |
+|---|---|---|
+| Seed 1 | 0.363636 | 0.280709 |
+| Seed 2 | 0.303030 | 0.246398 |
+| Seed 3 | 0.303030 | 0.242351 |
+| **Rerata ± SB** | **0.3232 ± 0.0350** | **0.2565 ± 0.0211** |
