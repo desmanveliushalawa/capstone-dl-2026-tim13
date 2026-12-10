@@ -1,0 +1,704 @@
+{
+  "versi": 2,
+  "dibuat": "2026-12-03T14:58:17+00:00",
+  "sumber_label": "data/label.csv",
+  "sumber_label_proxy": "sprint/sprint-1/sesi_simulasi/label.csv",
+  "sumber_index": "data/tim13_web-20261118-123656-9367.tar",
+  "sumber_index_proxy": "data/tim13_web-20261118-123656-9367.tar",
+  "rencana": {
+    "partisipan": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "gestur": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "lampu": [
+      128,
+      255
+    ],
+    "ulangan": [
+      1,
+      2,
+      3
+    ],
+    "kondisi_per_blok": 48,
+    "total_kondisi": 384
+  },
+  "umum": {
+    "manifest": "data/MANIFEST.json",
+    "data_hash_manifest": "1eb2c0788c58a99821d9b44aea1f7c48",
+    "data_hash_resmi_lokal": "01ac48653649b59c2590962f3492e9a1",
+    "hash_berkas": {
+      "data/aktual/gestur_primer.npz": "420d89940149b79193f4a56e5dc5460c"
+    }
+  },
+  "manifest_sesi": {
+    "berkas": "data/manifest_sesi.json",
+    "data_hash_manifest_sesi": "446fff72fc1f5520997cad5bd1783810",
+    "data_hash_resmi_sesi": "446fff72fc1f5520997cad5bd1783810",
+    "hash_berkas": {
+      "data/label.csv": "56ba1f870b3af9b15ded4a01f86641dc",
+      "data/sensor_meja.csv": "ad91c01f7c0fbb974220226b6c13f01e"
+    }
+  },
+  "hash_anggota": {
+    "berkas": [
+      "results/122450125/metrics.json",
+      "results/122450130/metrics.json",
+      "results/123450021/metrics.json",
+      "results/123450032/metrics.json",
+      "results/123450114/metrics.json",
+      "results/baseline/metrics.json",
+      "results/baseline_rf/metrics.json"
+    ],
+    "nilai": {
+      "results/122450125/metrics.json": {
+        "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+        "model": "tl",
+        "seed": 1
+      },
+      "results/122450130/metrics.json": {
+        "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+        "model": "cnn",
+        "seed": 1
+      },
+      "results/123450021/metrics.json": {
+        "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+        "model": "rnn",
+        "seed": 1
+      },
+      "results/123450032/metrics.json": {
+        "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+        "model": "trf",
+        "seed": 1
+      },
+      "results/123450114/metrics.json": {
+        "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+        "model": "ae",
+        "seed": 1
+      },
+      "results/baseline/metrics.json": {
+        "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+        "model": "baseline",
+        "seed": 1
+      },
+      "results/baseline_rf/metrics.json": {
+        "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+        "model": "random_forest_joint_angles",
+        "seed": 2026
+      }
+    },
+    "unik": {
+      "1eb2c0788c58a99821d9b44aea1f7c48": 7
+    }
+  },
+  "npz": {
+    "berkas": "data/aktual/gestur_primer.npz",
+    "kunci": [
+      "X",
+      "partisipan",
+      "y"
+    ],
+    "bentuk_X": [
+      333,
+      21,
+      3
+    ],
+    "bentuk_y": [
+      333
+    ],
+    "n_sampel": 333,
+    "distribusi_kelas": {
+      "0": 43,
+      "1": 41,
+      "2": 47,
+      "3": 43,
+      "4": 42,
+      "5": 42,
+      "6": 40,
+      "7": 35
+    },
+    "peserta": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ],
+    "sampel_per_peserta": {
+      "P01": 45,
+      "P02": 39,
+      "P03": 82,
+      "P04": 83,
+      "P05": 84
+    }
+  },
+  "sensor": {
+    "berkas": [
+      {
+        "berkas": "sensor_meja.csv",
+        "n_baris": 384,
+        "kolom": [
+          "no",
+          "partisipan",
+          "gestur",
+          "lampu",
+          "ulangan",
+          "t_mulai_host",
+          "t_selesai_host",
+          "mulai_iso",
+          "pintu_awal",
+          "pintu_akhir",
+          "suhu_C",
+          "lux"
+        ],
+        "lux_min_max": [
+          66.7,
+          245.0
+        ],
+        "suhu_min_max": [
+          22.3,
+          22.7
+        ],
+        "pintu_terisi": 0
+      }
+    ]
+  },
+  "label": {
+    "berkas": "data/label.csv",
+    "kolom": [
+      "no",
+      "ulangan_blok",
+      "blok",
+      "ulangan",
+      "partisipan",
+      "gestur",
+      "lampu",
+      "t_mulai_host",
+      "t_selesai_host",
+      "mulai_iso",
+      "pintu_awal",
+      "pintu_akhir",
+      "suhu_C",
+      "lux"
+    ],
+    "n_baris": 384,
+    "skema": "penyerahan",
+    "peserta": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "kondisi_per_peserta": {
+      "P01": 48,
+      "P02": 48,
+      "P03": 48,
+      "P04": 48,
+      "P05": 48,
+      "P06": 48,
+      "P07": 48,
+      "P08": 48
+    },
+    "peserta_hilang": [],
+    "peserta_tak_direncanakan": [],
+    "total_kondisi": 384,
+    "rencana_total_kondisi": 384,
+    "selisih_kondisi": 0,
+    "per_gestur": {
+      "0": 48,
+      "1": 48,
+      "2": 48,
+      "3": 48,
+      "4": 48,
+      "5": 48,
+      "6": 48,
+      "7": 48
+    },
+    "per_nama_gestur": {
+      "Dua jari (V)": 48,
+      "Jempol ke atas": 48,
+      "Jempol ke bawah": 48,
+      "Kepalan": 48,
+      "Tanda OK": 48,
+      "Tangan terbuka": 48,
+      "Telapak menghadap kamera lalu turun": 48,
+      "Telunjuk ke atas": 48
+    },
+    "per_lampu": {
+      "128": 192,
+      "255": 192
+    },
+    "per_ulangan": {
+      "1": 128,
+      "2": 128,
+      "3": 128
+    },
+    "kombinasi_unik": 384,
+    "kondisi_tanpa_slot": 0,
+    "label_memuat_n_sampel": false,
+    "kondisi_kosong_total": null,
+    "contoh_kondisi_kosong": [],
+    "lux_min_max": [
+      66.7,
+      245.0
+    ],
+    "suhu_min_max": [
+      22.3,
+      22.7
+    ],
+    "pintu_terisi": 0
+  },
+  "lampu": {
+    "utama": {
+      "sumber_label": "data/label.csv",
+      "sumber_index": "data/tim13_web-20261118-123656-9367.tar",
+      "n_frame_index": 1654,
+      "tersedia": false,
+      "alasan": "label tidak memuat n_frame per kondisi"
+    },
+    "proxy_18nov": {
+      "sumber_label": "sprint/sprint-1/sesi_simulasi/label.csv",
+      "sumber_index": "data/tim13_web-20261118-123656-9367.tar",
+      "n_frame_index": 1654,
+      "tersedia": true,
+      "kondisi_dipakai": 240,
+      "per_lampu": {
+        "128": {
+          "kondisi": 120,
+          "frame_kandidat": 240,
+          "frame_terdeteksi": 170,
+          "frame_tanpa_tangan": 70,
+          "persen_tanpa_tangan": 29.17
+        },
+        "255": {
+          "kondisi": 120,
+          "frame_kandidat": 240,
+          "frame_terdeteksi": 163,
+          "frame_tanpa_tangan": 77,
+          "persen_tanpa_tangan": 32.08
+        }
+      },
+      "selisih_persen_pp": 2.91,
+      "ambang_pp": 10.0,
+      "berbeda_jauh": false
+    },
+    "dipakai": "proxy_18nov"
+  },
+  "ringkasan": {
+    "umum": {
+      "lulus": 32,
+      "gagal": 1,
+      "tidak_terperiksa": 1
+    },
+    "khusus": {
+      "lulus": 21,
+      "gagal": 0,
+      "tidak_terperiksa": 3
+    },
+    "total_butir": 58,
+    "gagal": [
+      "hash_cocok"
+    ]
+  },
+  "pemeriksaan": [
+    {
+      "bagian": "umum",
+      "nama": "manifest_ada",
+      "status": "lulus",
+      "detail": "data/MANIFEST.json"
+    },
+    {
+      "bagian": "umum",
+      "nama": "manifest_valid_json",
+      "status": "lulus",
+      "detail": "ok"
+    },
+    {
+      "bagian": "umum",
+      "nama": "manifest_daftar_berkas",
+      "status": "lulus",
+      "detail": [
+        "data/aktual/gestur_primer.npz"
+      ]
+    },
+    {
+      "bagian": "umum",
+      "nama": "data_hash_32_hex",
+      "status": "lulus",
+      "detail": "1eb2c0788c58a99821d9b44aea1f7c48"
+    },
+    {
+      "bagian": "umum",
+      "nama": "berkas_ada:data/aktual/gestur_primer.npz",
+      "status": "lulus",
+      "detail": "C:\\Users\\hp\\workbench-workspace\\capstone-dl-2026-tim13\\data\\aktual\\gestur_primer.npz"
+    },
+    {
+      "bagian": "umum",
+      "nama": "hash_cocok",
+      "status": "gagal",
+      "detail": "hitung=01ac48653649b59c2590962f3492e9a1 manifest=1eb2c0788c58a99821d9b44aea1f7c48"
+    },
+    {
+      "bagian": "umum",
+      "nama": "manifest_sesi_ada",
+      "status": "lulus",
+      "detail": "data/manifest_sesi.json"
+    },
+    {
+      "bagian": "umum",
+      "nama": "manifest_sesi_valid_json",
+      "status": "lulus",
+      "detail": "ok"
+    },
+    {
+      "bagian": "umum",
+      "nama": "manifest_sesi_daftar_berkas",
+      "status": "lulus",
+      "detail": "2 berkas"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sesi_berkas_ada:data/label.csv",
+      "status": "lulus",
+      "detail": "C:\\Users\\hp\\workbench-workspace\\capstone-dl-2026-tim13\\data\\label.csv"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sesi_hash_cocok:data/label.csv",
+      "status": "lulus",
+      "detail": "berkas=56ba1f870b3af9b15ded4a01f86641dc manifest=56ba1f870b3af9b15ded4a01f86641dc"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sesi_berkas_ada:data/sensor_meja.csv",
+      "status": "lulus",
+      "detail": "C:\\Users\\hp\\workbench-workspace\\capstone-dl-2026-tim13\\data\\sensor_meja.csv"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sesi_hash_cocok:data/sensor_meja.csv",
+      "status": "lulus",
+      "detail": "berkas=ad91c01f7c0fbb974220226b6c13f01e manifest=ad91c01f7c0fbb974220226b6c13f01e"
+    },
+    {
+      "bagian": "umum",
+      "nama": "manifest_sesi_hash_32_hex",
+      "status": "lulus",
+      "detail": "446fff72fc1f5520997cad5bd1783810"
+    },
+    {
+      "bagian": "umum",
+      "nama": "manifest_sesi_hash_cocok",
+      "status": "lulus",
+      "detail": "cocok=446fff72fc1f5520997cad5bd1783810"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sesi_meja_sama_dengan_manifest_sesi",
+      "status": "lulus",
+      "detail": "MANIFEST=446fff72fc1f5520997cad5bd1783810 manifest_sesi=446fff72fc1f5520997cad5bd1783810"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sesi_meja_daftar_berkas_sama",
+      "status": "lulus",
+      "detail": "MANIFEST=['data/label.csv', 'data/sensor_meja.csv'] manifest_sesi=['data/label.csv', 'data/sensor_meja.csv']"
+    },
+    {
+      "bagian": "umum",
+      "nama": "metrics_anggota_ada",
+      "status": "lulus",
+      "detail": "7 berkas"
+    },
+    {
+      "bagian": "umum",
+      "nama": "semua_anggota_satu_data_hash",
+      "status": "lulus",
+      "detail": "1eb2c0788c58a99821d9b44aea1f7c48=7"
+    },
+    {
+      "bagian": "umum",
+      "nama": "metrics_sama_dengan_manifest",
+      "status": "lulus",
+      "detail": "metrics={'1eb2c0788c58a99821d9b44aea1f7c48': 7} manifest=1eb2c0788c58a99821d9b44aea1f7c48"
+    },
+    {
+      "bagian": "umum",
+      "nama": "npz_ada",
+      "status": "lulus",
+      "detail": "data/aktual/gestur_primer.npz"
+    },
+    {
+      "bagian": "umum",
+      "nama": "npz_kunci_X_y",
+      "status": "lulus",
+      "detail": [
+        "X",
+        "partisipan",
+        "y"
+      ]
+    },
+    {
+      "bagian": "umum",
+      "nama": "npz_bentuk_21_3",
+      "status": "lulus",
+      "detail": [
+        333,
+        21,
+        3
+      ]
+    },
+    {
+      "bagian": "umum",
+      "nama": "npz_panjang_sama",
+      "status": "lulus",
+      "detail": "X=333 y=333"
+    },
+    {
+      "bagian": "umum",
+      "nama": "npz_label_0_7",
+      "status": "lulus",
+      "detail": "min=0 max=7"
+    },
+    {
+      "bagian": "umum",
+      "nama": "npz_tanpa_nan",
+      "status": "lulus",
+      "detail": "semua nilai hingga"
+    },
+    {
+      "bagian": "umum",
+      "nama": "npz_peserta_tercatat",
+      "status": "lulus",
+      "detail": {
+        "P01": 45,
+        "P02": 39,
+        "P03": 82,
+        "P04": 83,
+        "P05": 84
+      }
+    },
+    {
+      "bagian": "khusus",
+      "nama": "label_ada",
+      "status": "lulus",
+      "detail": "data/label.csv"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "label_tidak_kosong",
+      "status": "lulus",
+      "detail": "384 baris"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "label_kolom_lengkap",
+      "status": "lulus",
+      "detail": "lengkap (penyerahan)"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "peserta_unik",
+      "status": "lulus",
+      "detail": "8 peserta: P01, P02, P03, P04, P05, P06, P07, P08"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "setiap_peserta_48_kondisi",
+      "status": "lulus",
+      "detail": "{'P01': 48, 'P02': 48, 'P03': 48, 'P04': 48, 'P05': 48, 'P06': 48, 'P07': 48, 'P08': 48} (rencana 48 per peserta)"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "jumlah_peserta_8",
+      "status": "lulus",
+      "detail": "8 peserta; hilang []"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "total_kondisi_384",
+      "status": "lulus",
+      "detail": "384 kondisi"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "selisih_kondisi_tercatat",
+      "status": "lulus",
+      "detail": "rencana 384 - tersedia 384 = 0"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "gestur_dikenali",
+      "status": "lulus",
+      "detail": "8 nama"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "gestur_lengkap_0_sampai_7",
+      "status": "lulus",
+      "detail": {
+        "0": 48,
+        "1": 48,
+        "2": 48,
+        "3": 48,
+        "4": 48,
+        "5": 48,
+        "6": 48,
+        "7": 48
+      }
+    },
+    {
+      "bagian": "khusus",
+      "nama": "taraf_lampu_128_dan_255",
+      "status": "lulus",
+      "detail": {
+        "128": 192,
+        "255": 192
+      }
+    },
+    {
+      "bagian": "khusus",
+      "nama": "ulangan_1_sampai_3",
+      "status": "lulus",
+      "detail": {
+        "1": 128,
+        "2": 128,
+        "3": 128
+      }
+    },
+    {
+      "bagian": "khusus",
+      "nama": "tidak_ada_kondisi_ganda",
+      "status": "lulus",
+      "detail": "384 unik"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "id_kondisi_unik",
+      "status": "lulus",
+      "detail": "kosong=0 ganda=0"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "slot_mulai_sebelum_selesai",
+      "status": "lulus",
+      "detail": "semua slot > 0 detik"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "slot_tidak_tumpang_tindih",
+      "status": "lulus",
+      "detail": "tidak ada irisan"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "slot_lengkap",
+      "status": "lulus",
+      "detail": "0 baris tanpa slot"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "kondisi_kosong_tercatat",
+      "status": "tidak_terperiksa",
+      "detail": "label tidak memuat n_sampel; tidak ada kondisi yang dapat dikeluarkan berdasarkan frame"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "lux_terisi",
+      "status": "lulus",
+      "detail": "384/384"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "suhu_terisi",
+      "status": "lulus",
+      "detail": "384/384"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "pintu_terisi",
+      "status": "tidak_terperiksa",
+      "detail": "0/384 baris berisi pintu_awal & pintu_akhir"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sensor_terbaca:sensor_meja.csv",
+      "status": "lulus",
+      "detail": "384 baris"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sensor_kolom:sensor_meja.csv",
+      "status": "lulus",
+      "detail": "kolom=['no', 'partisipan', 'gestur', 'lampu', 'ulangan', 't_mulai_host', 't_selesai_host', 'mulai_iso', 'pintu_awal', 'pintu_akhir', 'suhu_C', 'lux']"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sensor_lux_terisi:sensor_meja.csv",
+      "status": "lulus",
+      "detail": "384/384"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sensor_suhu_terisi:sensor_meja.csv",
+      "status": "lulus",
+      "detail": "384/384"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sensor_baris_sama_label:sensor_meja.csv",
+      "status": "lulus",
+      "detail": "sensor=384 label=384"
+    },
+    {
+      "bagian": "umum",
+      "nama": "sensor_pintu_terisi:sensor_meja.csv",
+      "status": "tidak_terperiksa",
+      "detail": "0/384 terisi"
+    },
+    {
+      "bagian": "umum",
+      "nama": "csv_sensor_ada",
+      "status": "lulus",
+      "detail": "1 berkas"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "persen_tanpa_tangan_per_lampu",
+      "status": "tidak_terperiksa",
+      "detail": "label sesi tidak memuat n_frame per kondisi (label tidak memuat n_frame per kondisi); lihat proxy"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "proxy_frame_tanpa_tangan_per_lampu",
+      "status": "lulus",
+      "detail": "sumber=sprint/sprint-1/sesi_simulasi/label.csv | PWM 128: 29.17% (70/240); PWM 255: 32.08% (77/240)"
+    },
+    {
+      "bagian": "khusus",
+      "nama": "selisih_antar_taraf_lampu",
+      "status": "lulus",
+      "detail": "selisih 2.91 pp (ambang 10.0 pp) -> tidak berbeda jauh; sumber=proxy_18nov"
+    }
+  ]
+}

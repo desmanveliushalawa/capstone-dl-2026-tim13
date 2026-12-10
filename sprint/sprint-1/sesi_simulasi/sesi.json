@@ -1,7 +1,7 @@
 {
   "versi": 1,
   "kasus": "Gestur tangan pengendali meja (kamera) — Ruang Cerdas 5 Volt",
-  "rencana": "..\\rencana\\t13-gestur-kamera.yaml",
+  "rencana": "sprint\\rencana\\t13-gestur-kamera.yaml",
   "sumber_tar": "C:\\Users\\hp\\workbench-workspace\\capstone-dl-2026-tim13\\data\\tim13_web-20261118-123656-9367.tar",
   "resolusi": "640x480",
   "interval_nominal_detik": 0.1,
@@ -153,7 +153,7 @@
     "7": 35
   },
   "roi": "roi",
-  "hash_dataset": "2122804488d5d5e95141e832ebed91ed",
+  "hash_dataset": "e5f6a5b0c2789053b1a2f645a5bf3859",
   "catatan": [
     "Rekaman kamera web berjarak 1 detik/frame (selangMs=1000), bukan 0,1 detik seperti rencana.",
     "Slot kondisi dibagi rata pada rentang aktif tiap peserta (deteksi tangan pertama-terakhir).",
