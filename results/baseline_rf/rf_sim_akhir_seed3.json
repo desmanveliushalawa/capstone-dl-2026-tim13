@@ -1,0 +1,18 @@
+{
+  "metrik": {
+    "val_acc": 0.084337,
+    "val_macro_f1": 0.082581
+  },
+  "seed": 3,
+  "data_hash": "2122804488d5d5e95141e832ebed91ed",
+  "sumber": "simulasi",
+  "model": "rf_sudut_jarak_30",
+  "n_val": 83,
+  "n_test": 0,
+  "n_estimators": 300,
+  "n_features": 30,
+  "class_weight": "balanced",
+  "durasi_detik": 1.392,
+  "latensi_inferensi_ms": 87.792,
+  "perangkat": "cpu laptop"
+}

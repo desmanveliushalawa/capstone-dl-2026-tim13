@@ -1,0 +1,33 @@
+=== RINGKASAN AUDIT & ABLATION SPRINT 2 (123450021 — RNN) ===
+MediaPipe 0.10.35 | Deteksi visible: 648/1049 (61.77%) | Gagal: 38.23%
+
+[Ablation 1] Uji Geser Label (Model Sederhana, Seed 1):
+  G0 (geser +0)   | N=249 | LogReg CV acc=0.1498 F1=0.1175 P04=0.1446 | RF CV acc=0.1136 F1=0.1000
+  G1 (geser +1)   | N=244 | LogReg CV acc=0.1480 F1=0.1054 P04=0.1728 | RF CV acc=0.0960 F1=0.0876
+  G1 (geser +2)   | N=238 | LogReg CV acc=0.0945 F1=0.0741 P04=0.0506 | RF CV acc=0.1053 F1=0.0869
+  G1 (geser +3)   | N=232 | LogReg CV acc=0.1243 F1=0.1087 P04=0.1429 | RF CV acc=0.0917 F1=0.0704
+
+[Ablation 2] RGB Badan Atas (P0) vs ROI Tangan (P1a) vs 21 Titik MediaPipe (P1b):
+  P0: RGB Badan Atas (32x32)         | rf       | CV acc=0.1437 F1=0.0511 | P04 acc=0.1325 F1=0.0296
+  P0: RGB Badan Atas (32x32)         | cnn2d    | CV acc=0.1503 F1=0.0466 | P04 acc=0.1446 F1=0.0316
+  P0: RGB Badan Atas (32x32)         | rnn_rows | CV acc=0.1535 F1=0.0518 | P04 acc=0.1325 F1=0.0629
+  P1a: RGB ROI Tangan (32x32)        | rf       | CV acc=0.1010 F1=0.0474 | P04 acc=0.1205 F1=0.0841
+  P1a: RGB ROI Tangan (32x32)        | cnn2d    | CV acc=0.1496 F1=0.0770 | P04 acc=0.0482 F1=0.0237
+  P1a: RGB ROI Tangan (32x32)        | rnn_rows | CV acc=0.1577 F1=0.0994 | P04 acc=0.1205 F1=0.0829
+  P1b: 21 Titik MediaPipe (63/210d)  | rf       | CV acc=0.1136 F1=0.1000 | P04 acc=0.0964 F1=0.0868
+  P1b: 21 Titik MediaPipe (10f tulang) | bigru_s2 | CV acc=0.1397 F1=0.1011 | P04 acc=0.1566 F1=0.1425
+
+[Ablation 3] Semua Kondisi (Q0) vs Kondisi Lengkap >=2 Frame (Q1):
+  Q0: Semua kondisi P01-P04                  | N=249 | BiGRU acc=0.1272 F1=0.1037 | RF acc=0.1136
+  Q1: Kondisi bingkai lengkap (n_frame >= 2) | N=199 | BiGRU acc=0.1179 F1=0.0696 | RF acc=0.1460
+
+[Ablation 4] Split Acak (S0) vs Split per Partisipan LOPO (S1):
+  S0: Split Acak per Contoh (4-Fold Stratified, bocor partisipan)   | BiGRU acc=0.1927 F1=0.1869 | RF acc=0.3374 F1=0.3283
+  S1: Split per Partisipan (GroupKFold LOPO P01-P04, protokol benar) | BiGRU acc=0.1272 F1=0.1037 | RF acc=0.1136 F1=0.1000
+
+[Ablation 5] Arsitektur RNN & 3 Seed Konfigurasi Akhir:
+  Varian sprint1_bilstm  | LOPO acc=0.1278 F1=0.0982 | P04 acc=0.1084 F1=0.0895
+  Varian tanpa_tulang    | LOPO acc=0.1063 F1=0.0711 | P04 acc=0.1084 F1=0.0870
+  Varian mean_pool       | LOPO acc=0.1202 F1=0.1064 | P04 acc=0.1084 F1=0.1119
+  Varian akhir           | LOPO acc=0.1397 F1=0.1011 | P04 acc=0.1566 F1=0.1538
+  3 Seed Akhir (Rerata±SB) -> LOPO acc=0.1095 ± 0.0275, LOPO F1=0.0881 ± 0.0155 | P04 acc=0.1164 ± 0.0502, P04 F1=0.1095 ± 0.0502

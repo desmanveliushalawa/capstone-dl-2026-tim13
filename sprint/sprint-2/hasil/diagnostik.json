@@ -1,0 +1,527 @@
+{
+  "versi": 1,
+  "dibuat": "2026-12-07",
+  "data": {
+    "sesi": "sprint/sprint-1/sesi_simulasi",
+    "aktual": "data/aktual/gestur_primer.npz",
+    "manifest": "data/MANIFEST.json",
+    "n_sampel": 333,
+    "peserta": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05"
+    ]
+  },
+  "integritas": {
+    "manifest": {
+      "berkas": "data/MANIFEST.json",
+      "data_hash_tertulis": "1eb2c0788c58a99821d9b44aea1f7c48",
+      "data_hash_hit_ulang": "01ac48653649b59c2590962f3492e9a1",
+      "galat_hit_ulang": null,
+      "cocok": false,
+      "catatan": "Dataset primer: 331 sampel landmark MediaPipe (21 titik xyz) dari 658 frame kandidat (buang 1 detik pertama), 8 gestur. Partisipan terpakai P01, P02, P04, P05, P06; P03/P07 frame kamera hitam dan P08 tidak terekam."
+    },
+    "aktual": {
+      "berkas": "data/aktual/gestur_primer.npz",
+      "sha256_32": "420d89940149b79193f4a56e5dc5460c",
+      "n_sampel": 333,
+      "kunci": [
+        "X",
+        "y",
+        "partisipan"
+      ],
+      "peserta": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "distribusi_kelas": {
+        "0": 43,
+        "1": 41,
+        "2": 47,
+        "3": 43,
+        "4": 42,
+        "5": 42,
+        "6": 40,
+        "7": 35
+      }
+    },
+    "sesi": {
+      "folder": "sprint/sprint-1/sesi_simulasi",
+      "dataset_sha256_32": "e5f6a5b0c2789053b1a2f645a5bf3859",
+      "sesi_json_hash_dataset": "e5f6a5b0c2789053b1a2f645a5bf3859",
+      "manifest_data_hash": "e5f6a5b0c2789053b1a2f645a5bf3859",
+      "hash_dataset_cocok_json": true,
+      "manifest_hash_cocok_berkas": true,
+      "n_sampel": 333,
+      "peserta": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ],
+      "distribusi_kelas": {
+        "0": 43,
+        "1": 41,
+        "2": 47,
+        "3": 43,
+        "4": 42,
+        "5": 42,
+        "6": 40,
+        "7": 35
+      }
+    },
+    "pemasangan": {
+      "bentuk_X_sama": true,
+      "baris_identik_urut": 333,
+      "baris_identik_himpunan": 333,
+      "n_aktual": 333,
+      "n_sesi": 333,
+      "fraksi_identik": 1.0,
+      "jarak_tetangga_terdekat_maks": 1.0323827126512697e-07,
+      "jarak_tetangga_terdekat_rerata": 1.7375798577745627e-08,
+      "y_identik": true,
+      "kesimpulan": "Berkas aktual lokal identik baris-per-baris dengan dataset sesi simulasi; bukan dataset primer 331 sampel yang dirujuk MANIFEST."
+    },
+    "hash_anggota": {
+      "jumlah_metrics": 7,
+      "nilai_unik": [
+        "1eb2c0788c58a99821d9b44aea1f7c48"
+      ],
+      "data_hash_manifest": "1eb2c0788c58a99821d9b44aea1f7c48",
+      "cocok_manifest": true,
+      "rincian": [
+        {
+          "berkas": "results/122450125/metrics.json",
+          "nim": "122450125",
+          "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+          "n_test": 0,
+          "model": "tl",
+          "seed": 1
+        },
+        {
+          "berkas": "results/122450130/metrics.json",
+          "nim": "122450130",
+          "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+          "n_test": 0,
+          "model": "cnn",
+          "seed": 1
+        },
+        {
+          "berkas": "results/123450021/metrics.json",
+          "nim": "123450021",
+          "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+          "n_test": 0,
+          "model": "rnn",
+          "seed": 1
+        },
+        {
+          "berkas": "results/123450032/metrics.json",
+          "nim": "123450032",
+          "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+          "n_test": 0,
+          "model": "trf",
+          "seed": 1
+        },
+        {
+          "berkas": "results/123450114/metrics.json",
+          "nim": "123450114",
+          "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+          "n_test": 0,
+          "model": "ae",
+          "seed": 3
+        },
+        {
+          "berkas": "results/baseline/metrics.json",
+          "nim": "baseline",
+          "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+          "n_test": 0,
+          "model": "baseline",
+          "seed": 1
+        },
+        {
+          "berkas": "results/baseline_rf/metrics.json",
+          "nim": "baseline_rf",
+          "data_hash": "1eb2c0788c58a99821d9b44aea1f7c48",
+          "n_test": 0,
+          "model": "random_forest_joint_angles",
+          "seed": 2026
+        }
+      ]
+    },
+    "data_uji": {
+      "metrics_dengan_n_test_positif": 0,
+      "berkas_pred_test_total": 30,
+      "berkas_pred_test_non_lipat": [],
+      "final_belum_disentuh": true,
+      "catatan": "pred_test_lipat* adalah prediksi GroupKFold per partisipan, bukan evaluasi data uji akhir. Tidak ada metrik dengan n_test > 0."
+    }
+  },
+  "rekaman": {
+    "metadata": {
+      "jumlah_frame": 1670,
+      "frame_terlihat": 1049,
+      "fraksi_frame_terlihat": 0.6281,
+      "frame_tidak_terlihat": 621,
+      "interval_terukur_detik": 0.9981,
+      "durasi_kondisi_detik": 3.0,
+      "buang_awal_detik": 1.0,
+      "peserta_rencana": 8,
+      "peserta_terdeteksi": 5,
+      "peserta_hilang": [
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "peserta_data": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05"
+      ]
+    },
+    "kondisi": {
+      "total": 240,
+      "terisi": 193,
+      "tanpa_sampel": 47,
+      "maksimal_1_sampel": 101,
+      "histogram_n_sampel": {
+        "0": 47,
+        "1": 54,
+        "2": 138,
+        "3": 1
+      },
+      "rata_sampel_per_kondisi_terisi": 1.7254,
+      "per_peserta": {
+        "P01": {
+          "kondisi": 48,
+          "terisi": 32,
+          "sampel": 45,
+          "tanpa_sampel": 16
+        },
+        "P02": {
+          "kondisi": 48,
+          "terisi": 30,
+          "sampel": 39,
+          "tanpa_sampel": 18
+        },
+        "P03": {
+          "kondisi": 48,
+          "terisi": 43,
+          "sampel": 82,
+          "tanpa_sampel": 5
+        },
+        "P04": {
+          "kondisi": 48,
+          "terisi": 44,
+          "sampel": 83,
+          "tanpa_sampel": 4
+        },
+        "P05": {
+          "kondisi": 48,
+          "terisi": 44,
+          "sampel": 84,
+          "tanpa_sampel": 4
+        }
+      },
+      "per_gestur": {
+        "0": {
+          "kondisi": 30,
+          "terisi": 26,
+          "sampel": 43,
+          "tanpa_sampel": 4
+        },
+        "1": {
+          "kondisi": 30,
+          "terisi": 23,
+          "sampel": 41,
+          "tanpa_sampel": 7
+        },
+        "2": {
+          "kondisi": 30,
+          "terisi": 26,
+          "sampel": 47,
+          "tanpa_sampel": 4
+        },
+        "3": {
+          "kondisi": 30,
+          "terisi": 25,
+          "sampel": 43,
+          "tanpa_sampel": 5
+        },
+        "4": {
+          "kondisi": 30,
+          "terisi": 23,
+          "sampel": 42,
+          "tanpa_sampel": 7
+        },
+        "5": {
+          "kondisi": 30,
+          "terisi": 24,
+          "sampel": 42,
+          "tanpa_sampel": 6
+        },
+        "6": {
+          "kondisi": 30,
+          "terisi": 23,
+          "sampel": 40,
+          "tanpa_sampel": 7
+        },
+        "7": {
+          "kondisi": 30,
+          "terisi": 23,
+          "sampel": 35,
+          "tanpa_sampel": 7
+        }
+      },
+      "per_lampu": {
+        "128": {
+          "kondisi": 120,
+          "terisi": 99,
+          "sampel": 170,
+          "tanpa_sampel": 21
+        },
+        "255": {
+          "kondisi": 120,
+          "terisi": 94,
+          "sampel": 163,
+          "tanpa_sampel": 26
+        }
+      }
+    },
+    "tanpa_tangan_per_lampu": {
+      "128": {
+        "frame_dalam_slot": 240,
+        "frame_bertangan": 170,
+        "persen_tanpa_tangan": 29.1667,
+        "kondisi_tanpa_frame": 0
+      },
+      "255": {
+        "frame_dalam_slot": 240,
+        "frame_bertangan": 163,
+        "persen_tanpa_tangan": 32.0833,
+        "kondisi_tanpa_frame": 0
+      }
+    },
+    "p08": {
+      "ada_di_data": false,
+      "ada_di_rencana": false,
+      "catatan": "P08 tidak muncul di data Sprint 1; lihat peserta_hilang."
+    },
+    "catatan": [
+      "Rekaman kamera web berjarak 1 detik/frame (selangMs=1000), bukan 0,1 detik seperti rencana.",
+      "Slot kondisi dibagi rata pada rentang aktif tiap peserta (deteksi tangan pertama-terakhir).",
+      "Label gestur mengikuti urutan rencana; rekaman tidak menyertakan label.csv sesi.",
+      "Frame tanpa deteksi tangan tidak diisi/interpolasi.",
+      "Kode peserta P01-P05 adalah urutan blok pada rekaman web ini, bukan identitas partisipan terverifikasi; sesi aktual tim memakai kode P01, P02, P04, P05, P06."
+    ]
+  },
+  "modalitas": {
+    "kunci_aktual": [
+      "X",
+      "y",
+      "partisipan"
+    ],
+    "kunci_sesi": [
+      "X",
+      "y",
+      "peserta",
+      "kondisi",
+      "frame",
+      "t_host",
+      "bbox",
+      "gestur",
+      "lampu",
+      "ulangan",
+      "tangan",
+      "versi"
+    ],
+    "kunci_metadata_hilang_di_aktual": [
+      "kondisi",
+      "frame",
+      "t_host",
+      "bbox",
+      "tangan",
+      "lampu",
+      "ulangan",
+      "versi"
+    ],
+    "roi": {
+      "folder": "sprint/sprint-1/sesi_simulasi/roi",
+      "jumlah_citra": 193,
+      "ada": true,
+      "catatan": "ROI hanya ada untuk sesi simulasi; berkas aktual lokal tidak punya ROI."
+    },
+    "sensor": {
+      "berkas_label": "data/label.csv",
+      "jumlah_baris_label": 384,
+      "pintu_awal_kosong": 384,
+      "pintu_akhir_kosong": 384,
+      "suhu_kosong": 0,
+      "lux_kosong": 0,
+      "berkas_sensor": "data/sensor_meja.csv",
+      "jumlah_baris_sensor": 384,
+      "terhubung_ke_sampel": false,
+      "catatan": "Suhu/lux tersedia di label tingkat kondisi, tetapi tidak ada di dataset.npz maupun gestur_primer.npz; pintu_awal/pintu_akhir kosong di semua baris."
+    },
+    "tangan": {
+      "kunci_ada_di_aktual": false,
+      "kunci_ada_di_sesi": true,
+      "distribusi_sesi": {
+        "Right": 322,
+        "Left": 11
+      }
+    },
+    "raw": {
+      "tar": "data/tim13_web-20261118-123656-9367.tar",
+      "landmark_mentah": "sprint/sprint-1/sesi_simulasi/landmark_mentah.npz"
+    },
+    "privasi": {
+      "wajah_disamarkan": "manual; tidak diverifikasi otomatis",
+      "berkas_contoh": "sprint/sprint-1/hasil/contoh_landmark.jpg",
+      "tindakan": "Citra contoh sudah diblur manual pada wajah; README/reports tidak merujuk gambar. Periksa visual ulang sebelum publikasi portofolio."
+    }
+  },
+  "uji_geser": {
+    "lebar_offset": 12,
+    "offset": [
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "f1_makro": [
+      0.104759,
+      0.102717,
+      0.131532,
+      0.131436,
+      0.129288,
+      0.155086,
+      0.120172,
+      0.104325,
+      0.157116,
+      0.149846,
+      0.128948,
+      0.130849,
+      0.125592,
+      0.138649,
+      0.14231,
+      0.128282,
+      0.166624,
+      0.144344,
+      0.099616,
+      0.098777,
+      0.082438,
+      0.072543,
+      0.090562,
+      0.102526,
+      0.115164
+    ],
+    "akurasi": [
+      0.12012,
+      0.12012,
+      0.15015,
+      0.165165,
+      0.168168,
+      0.183183,
+      0.132132,
+      0.108108,
+      0.162162,
+      0.162162,
+      0.135135,
+      0.132132,
+      0.123123,
+      0.15015,
+      0.159159,
+      0.156156,
+      0.171171,
+      0.156156,
+      0.117117,
+      0.117117,
+      0.093093,
+      0.084084,
+      0.105105,
+      0.135135,
+      0.114114
+    ],
+    "f1_pada_offset_0": 0.125592,
+    "offset_puncak": 4,
+    "f1_puncak": 0.166624,
+    "rerata": 0.12214,
+    "simpangan_baku": 0.024278,
+    "puncak_di_offset_0": false,
+    "f1_0_dalam_satu_simpangan": true,
+    "korelasi_abs_offset_vs_f1": -0.523929,
+    "kesimpulan": "Tidak ada puncak di offset 0; kurva geser label datar seperti acak."
+  },
+  "uji_acak": {
+    "jumlah_permutasi": 100,
+    "seed": 2026,
+    "f1_observasi": 0.125592,
+    "akurasi_observasi": 0.123123,
+    "null_rerata": 0.108017,
+    "null_simpangan_baku": 0.016714,
+    "null_min": 0.0577,
+    "null_max": 0.14132,
+    "null_kuantil_95": 0.136113,
+    "p_value": 0.138614,
+    "berbeda_dari_acak_alpha_0_05": false,
+    "kesimpulan": "F1 label asli tidak berbeda dari sebaran label acak (p >= 0,05)."
+  },
+  "sidik_blok": {
+    "klasifikasi_partisipan": {
+      "akurasi": 0.681682,
+      "peluang_acak": 0.2,
+      "rasio_terhadap_acak": 3.4084,
+      "jumlah_peserta": 5,
+      "kesimpulan": "Identitas partisipan jauh lebih mudah diprediksi daripada peluang acak; fitur membawa sidik blok/orang."
+    },
+    "silhouette": {
+      "menurut_partisipan": -0.039556,
+      "menurut_gestur": -0.092219,
+      "selisih_partisipan_minus_gestur": 0.052662,
+      "kesimpulan": "Struktur partisipan lebih jelas daripada struktur gestur."
+    },
+    "f_classif": {
+      "rerata_F_partisipan": 4.5639,
+      "rerata_F_gestur": 1.259,
+      "rasio_partisipan_per_gestur": 3.6249
+    }
+  },
+  "kesimpulan": [
+    "Uji geser label: F1(offset 0)=0.1256; puncak di offset 4 (0.1666); rerata 0.1221 ± 0.0243. Tidak ada puncak di offset 0; kurva geser label datar seperti acak.",
+    "Uji acak label: F1 observasi 0.1256 vs null 0.1080 ± 0.0167; p=0.1386. F1 label asli tidak berbeda dari sebaran label acak (p >= 0,05).",
+    "Sidik blok: akurasi identitas partisipan 0.6817 vs peluang 0.2000; silhouette partisipan -0.0396 vs gestur -0.0922. Identitas partisipan jauh lebih mudah diprediksi daripada peluang acak; fitur membawa sidik blok/orang.",
+    "Rekaman: 1670 frame, 1049 terlihat (62.81%), interval 0.9981 s; 47/240 kondisi tanpa sampel, 101/240 kondisi ≤ 1 sampel. P08 ada di data: False.",
+    "Modalitas hilang di berkas aktual lokal: kondisi, frame, t_host, bbox, tangan, lampu, ulangan, versi; ROI citra: ada (193 citra di sesi simulasi).",
+    "Hash: semua 7 metrics.json memakai 1eb2c0788c58a99821d9b44aea1f7c48 (cocok=True); tetapi hash kanonik berkas lokal = 01ac48653649b59c2590962f3492e9a1 (cocok manifest=False). Dataset sesi = e5f6a5b0c2789053b1a2f645a5bf3859, manifest sesi = e5f6a5b0c2789053b1a2f645a5bf3859 (cocok=True).",
+    "Pemasangan: 333/333 baris aktual identik dengan sesi simulasi; Berkas aktual lokal identik baris-per-baris dengan dataset sesi simulasi; bukan dataset primer 331 sampel yang dirujuk MANIFEST."
+  ]
+}

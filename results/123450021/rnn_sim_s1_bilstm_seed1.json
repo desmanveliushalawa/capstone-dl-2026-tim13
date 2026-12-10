@@ -1,0 +1,15 @@
+{
+  "metrik": {
+    "val_acc": 0.108434,
+    "val_macro_f1": 0.089476
+  },
+  "seed": 1,
+  "ablation": "sprint1_bilstm",
+  "sumber": "simulasi",
+  "data_hash": "2122804488d5d5e95141e832ebed91ed",
+  "perangkat": "cpu laptop",
+  "model": "rnn",
+  "n_val": 83,
+  "n_test": 0,
+  "durasi_detik": 16.61
+}
