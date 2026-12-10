@@ -115,10 +115,10 @@ python -c "import hashlib;print(hashlib.sha256(open('data/aktual/gestur_primer.n
 
 ## 7. Catatan
 
-- Tidak ada operasi `git push`, `git pull`, atau pull request.
 - Data uji beku `P05` belum dievaluasi (`n_test = 0`).
-- `metrics.json` kini memuat hasil CNN data primer seed 1; hasil Transformer tetap ada
-  di `trf_metrics_*`.
+- `metrics.json` memuat hasil kanonik CNN data primer seed 1 (`0.363636 / 0.299523`,
+  `data_hash 1eb2c078…`); tabel ablasi di atas dihitung pada berkas 333 sampel yang
+  tersedia, bukan pada berkas primer. Hasil Transformer tetap ada di `trf_metrics_*`.
 - Berkas `results/122450130/_sisa/` berisi hasil lama yang namanya sempat bertabrakan
   atau salah label; sengaja disimpan, bukan dihapus.
 - Berkas prediksi yang tersisa memakai akhiran jalur (`_cnn`/`_trf`) sehingga tidak
