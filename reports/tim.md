@@ -35,7 +35,8 @@ Dokumen ini merangkum diagnostik mutu data Sprint 1 apa adanya, hasil komparasi 
 
 ## Rekomendasi (Purwarupa B-min)
 - **Kandidat B-min:** Jalur ringan **21 titik tangan + RandomForest** (`inferensi.py` → `results/bmin_rf.joblib`).
-- **Ukuran & Latensi:** **109.4 KB**, latensi **1.094 ms / contoh** di CPU.
+- **Alasan pemilihan:** Pada protokol yang benar (`S1`, *leave-one-participant-out*) dan uji geser label (`G0` vs `G1`), seluruh jalur berada di sekitar tebakan acak (RF `macro_f1 = 0.1150` vs Transformer `0.1141`, setelah label digeser pun kurva tetap datar `0.0822–0.1150`), sehingga jalur non-DL dipilih karena paling ringan, cepat di CPU, dan mudah diaudit tanpa melatih ulang jaringan dalam.
+- **Ukuran & Latensi:** **352.3 KB** (`results/bmin_rf.joblib`), latensi **4.134 ms / contoh** (ekstraksi 93 fitur + RF) + **15.4 ms / bingkai** (ekstraksi 21 titik MediaPipe di CPU) = **19.5 ms total end-to-end** di CPU.
 - **Disclaimer L3:** Model ini **belum layak dipakai produksi** karena data Sprint 1 setara acak; artefak disediakan sebagai purwarupa alur inferensi end-to-end.
 - **Syarat sebelum uji final (`--final`):** Verifikasi ulang akuisisi data sehingga uji geser menunjukkan puncak yang jelas di atas tebakan acak.
 
