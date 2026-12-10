@@ -124,4 +124,30 @@ python scripts/baseline_rf.py --seed 2026
 
 Keluaran metrik tiap anggota tersimpan di `results/<nim>/metrics.json` (tervalidasi `data_hash` terhadap `data/MANIFEST.json`) dan tabel ringkasan tersimpan di `reports/hasil_komparasi.md`.
 
+### 4. Purwarupa B-min (DoD B — Status L3)
+
+Purwarupa inferensi ringan diimplementasikan di `inferensi.py` dengan artefak model `results/bmin_rf.joblib` (jalur **21 titik tangan MediaPipe + 93 fitur sudut sendi + Random Forest**).
+
+```bash
+python inferensi.py
+```
+
+- **Alasan pemilihan jalur:** Pada protokol tanpa kebocoran partisipan (`S1`, *leave-one-participant-out*) serta uji geser label (`G0` vs `G1`: +0/+1/+2/+3 kondisi), seluruh jalur DL maupun non-DL berada di sekitar tebakan acak (RF `macro_f1 = 0.1150` vs Transformer `0.1141`; uji geser `0.0822–0.1150` tanpa puncak). Oleh karena itu dipilih jalur **21 titik tangan + Random Forest** karena paling selaras dengan alur pose kartu kasus serta memiliki jejak memori kecil dan latensi rendah di CPU.
+- **Ukuran & latensi di CPU:**
+  - Ukuran artefak (`results/bmin_rf.joblib`): **352.3 KB**
+  - Latensi model (ekstraksi 93 fitur + `RandomForest.predict`): **4.134 ms / contoh** (rerata 100 run, 1 thread CPU)
+  - Latensi ekstraksi pose (MediaPipe HandLandmarker `float16`): **15.4 ms / bingkai** (rerata 5 bingkai kamera)
+  - **Total end-to-end:** **19.5 ms / bingkai** di CPU
+- **Contoh inferensi pada data validasi** (`PROTOKOL_SUMBER=aktual`, split `n_val=33`, bukan data uji; `val_acc = 0.4545`, `val_macro_f1 = 0.4006` pada split acak `S0`, namun `0.1150` pada `S1`):
+
+| Indeks | Label Asli | Prediksi | Cocok | Aksi Meja (opsional) |
+|---|---|---|---|---|
+| 0 | `dua jari (V)` | `kepalan` | TIDAK | matikan lampu |
+| 8 | `tangan terbuka` | `jempol ke atas` | TIDAK | naikkan tinggi meja |
+| 16 | `tanda OK` | `telunjuk ke atas` | TIDAK | buka kunci kontrol |
+| 24 | `telunjuk ke atas` | `telapak menghadap kamera lalu turun` | TIDAK | reset posisi awal |
+| 32 | `jempol ke atas` | `jempol ke atas` | YA | naikkan tinggi meja |
+
+> **Disclaimer Status L3:** Model ini **belum layak dipakai produksi** karena data Sprint 1 (~1 fps untuk gestur 3 detik dan 49,5%–49,7% bingkai gagal deteksi tangan) masih menghasilkan kinerja setara tebakan acak pada protokol `S1` dan uji geser label datar. Artefak `inferensi.py` + `results/bmin_rf.joblib` disediakan sebagai purwarupa alur inferensi *end-to-end* sebelum pengambilan data ulang.
+
 Lisensi: MIT. Repo ini masuk Galeri Capstone sebagai portofolio setelah semester berakhir.
